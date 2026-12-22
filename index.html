@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="light dark">
   <title>US Christmas &amp; NYE Trip Guide (Dec 23 – Jan 3)</title>
-  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="styles.css?v=1797916053">
 </head>
 <body>
   <header class="topbar">
@@ -2591,7 +2591,7 @@
     30 US Destinations Fact-Checked Dec 21, 2026 for Dec 23/24, 2026 – Jan 2/3, 2027
   </footer>
 
-  <script src="likes.js"></script>
+  <script src="likes.js?v=1797916053"></script>
   <script>
     const searchInput = document.getElementById('searchInput');
     const chips = document.querySelectorAll('.chip');
@@ -2654,12 +2654,15 @@
       cards.forEach(c => {
         const ok = checkEl(c);
         c.classList.toggle('hidden', !ok);
+        c.hidden = !ok;
         if (ok) shown++;
       });
       rows.forEach(r => {
-        r.classList.toggle('hidden', !checkEl(r));
+        const ok = checkEl(r);
+        r.classList.toggle('hidden', !ok);
+        r.hidden = !ok;
       });
-      const hiddenCount = window.HolidayLikes.getDislikes().size;
+      const hiddenCount = window.HolidayLikes && window.HolidayLikes.getDislikes ? window.HolidayLikes.getDislikes().size : 0;
       matchCount.textContent = hiddenCount > 0 && !chkShowHidden.checked
         ? `Showing ${shown} of ${cards.length - hiddenCount} (${hiddenCount} hidden)`
         : `Showing ${shown} of ${cards.length}`;

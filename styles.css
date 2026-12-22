@@ -595,7 +595,7 @@ a:hover { text-decoration: underline; }
 }
 
 .tab-panel { display: block; }
-.tab-panel.hidden { display: none !important; }
+.tab-panel.hidden, [hidden] { display: none !important; }
 
 .glance-grid {
   display: grid;
@@ -797,7 +797,7 @@ tbody tr:hover td { background: color-mix(in srgb, var(--surface-alt) 50%, trans
 }
 .pager a:hover { border-color: var(--accent); text-decoration: none; }
 
-.hidden { display: none !important; }
+.hidden, [hidden] { display: none !important; }
 
 footer {
   text-align: center;

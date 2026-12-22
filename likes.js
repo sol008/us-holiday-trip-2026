@@ -93,8 +93,13 @@
     document.querySelectorAll('.js-liked-count').forEach(el => { el.textContent = String(likes.size); });
     document.querySelectorAll('.js-disliked-count').forEach(el => { el.textContent = String(dislikes.size); });
     document.querySelectorAll('.pick-card[data-rank]').forEach(el => {
-      el.classList.toggle('hidden', dislikes.has(String(el.dataset.rank)));
+      const hidePick = dislikes.has(String(el.dataset.rank));
+      el.classList.toggle('hidden', hidePick);
+      el.hidden = hidePick;
     });
+
+    const showHiddenChk = document.getElementById('chkShowHidden');
+    const showHidden = !!(showHiddenChk && showHiddenChk.checked);
 
     document.querySelectorAll('.dest-card[data-rank], #tableBody tr[data-rank]').forEach(el => {
       const r = String(el.dataset.rank);
@@ -108,6 +113,10 @@
       el.classList.toggle('is-liked', isMine);
       el.classList.toggle('is-disliked', isDisliked);
       el.classList.toggle('is-mutual', isMine && isPartner);
+      if (isDisliked && !showHidden) {
+        el.classList.add('hidden');
+        el.hidden = true;
+      }
 
       const badge = el.querySelector('.js-partner-badge');
       if (badge) {
