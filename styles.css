@@ -701,6 +701,201 @@ tbody tr:hover td {
   color: #fff;
 }
 .hidden { display: none !important; }
+
+/* Like buttons & shortlist UI */
+.like-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--surface-alt);
+  color: var(--text);
+  font-size: 0.85rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: transform 0.12s ease, background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+  white-space: nowrap;
+}
+.like-btn:hover {
+  border-color: #e11d48;
+  color: #e11d48;
+  transform: scale(1.03);
+}
+.like-btn[aria-pressed="true"] {
+  background: #e11d48;
+  border-color: #e11d48;
+  color: #ffffff;
+}
+.like-btn[aria-pressed="true"]:hover {
+  background: #be123c;
+  border-color: #be123c;
+  color: #ffffff;
+}
+.like-btn .heart-icon {
+  font-size: 1rem;
+  line-height: 1;
+}
+.like-btn-compact {
+  padding: 4px 9px;
+  font-size: 0.82rem;
+}
+.like-btn-hero {
+  background: rgba(255,255,255,0.16);
+  border-color: rgba(255,255,255,0.35);
+  color: #ffffff;
+  padding: 8px 16px;
+  font-size: 0.92rem;
+}
+.like-btn-hero:hover {
+  background: rgba(255,255,255,0.26);
+  border-color: #ffffff;
+  color: #ffffff;
+}
+.like-btn-hero[aria-pressed="true"] {
+  background: #e11d48;
+  border-color: #fb7185;
+  color: #ffffff;
+}
+
+.dest-card.is-liked {
+  border-color: color-mix(in srgb, #e11d48 55%, var(--border));
+  box-shadow: 0 0 0 1px color-mix(in srgb, #e11d48 25%, transparent);
+}
+.dest-card.is-mutual {
+  border-color: #e11d48;
+  box-shadow: 0 0 0 2px color-mix(in srgb, #e11d48 35%, transparent);
+}
+
+.badge-mutual {
+  background: #fce7f3;
+  color: #9d174d;
+  border-color: transparent;
+}
+@media (prefers-color-scheme: dark) {
+  .badge-mutual {
+    background: #4c112b;
+    color: #f9a8d4;
+  }
+}
+
+.shortlist-bar {
+  background: var(--surface);
+  border: 1px solid color-mix(in srgb, #e11d48 45%, var(--border));
+  border-left: 5px solid #e11d48;
+  border-radius: 12px;
+  padding: 14px 16px;
+  margin: 16px 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.shortlist-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+.shortlist-title {
+  font-weight: 800;
+  font-size: 0.98rem;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.shortlist-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background: var(--surface-alt);
+  color: var(--text);
+  font-size: 0.84rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+.btn-secondary:hover {
+  border-color: var(--accent2);
+}
+.btn-share {
+  background: #e11d48;
+  border-color: #e11d48;
+  color: #ffffff;
+}
+.btn-share:hover {
+  background: #be123c;
+  border-color: #be123c;
+}
+.shortlist-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.shortlist-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: var(--surface-alt);
+  border: 1px solid var(--border);
+  font-size: 0.82rem;
+  font-weight: 600;
+}
+.shortlist-pill button {
+  border: none;
+  background: none;
+  color: var(--muted);
+  cursor: pointer;
+  padding: 0 2px;
+  font-size: 0.9rem;
+  line-height: 1;
+}
+.shortlist-pill button:hover {
+  color: #e11d48;
+}
+
+.partner-banner {
+  background: var(--likely-bg);
+  color: var(--likely-text);
+  border: 1px solid color-mix(in srgb, var(--likely-text) 35%, transparent);
+  border-left: 5px solid var(--likely-text);
+  border-radius: 12px;
+  padding: 14px 16px;
+  margin: 16px 0;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.topbar-liked-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 5px 10px;
+  border-radius: 999px;
+  background: color-mix(in srgb, #e11d48 14%, var(--surface-alt));
+  color: var(--text);
+  border: 1px solid color-mix(in srgb, #e11d48 40%, var(--border));
+  font-size: 0.84rem;
+  font-weight: 700;
+  text-decoration: none;
+}
+.topbar-liked-pill:hover {
+  text-decoration: none;
+  border-color: #e11d48;
+}
+
 footer {
   text-align: center;
   color: var(--muted);
