@@ -226,6 +226,17 @@
     if (tabs.some(t => t.dataset.tab === initialHash)) {
       activate(initialHash, false);
     }
+
+    document.querySelectorAll('.js-jump-tab[data-jump-tab]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const target = btn.dataset.jumpTab;
+        if (tabs.some(t => t.dataset.tab === target)) {
+          activate(target, true);
+          const bar = document.querySelector('.report-tabs-bar');
+          if (bar) window.scrollTo({ top: bar.offsetTop - 58, behavior: 'smooth' });
+        }
+      });
+    });
   }
 
   // Interactive Search + Category + OPEN Filter on Large Activity Tables
