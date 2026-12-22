@@ -37,7 +37,7 @@
     if (icon) icon.textContent = isLiked ? '♥' : '♡';
     if (label) {
       if (btn.dataset.style === 'hero') {
-        label.textContent = isLiked ? 'Liked — In Your Shortlist' : 'Like this Destination';
+        label.textContent = isLiked ? 'Liked — In Shortlist' : 'Like this Destination';
       } else if (btn.dataset.style === 'compact') {
         label.textContent = '';
       } else {
@@ -55,7 +55,6 @@
       el.textContent = String(likes.size);
     });
 
-    // Mark cards/rows with liked & mutual match badges
     document.querySelectorAll('.dest-card[data-rank], #tableBody tr[data-rank]').forEach(el => {
       const r = String(el.dataset.rank);
       const isMine = likes.has(r);
@@ -70,13 +69,13 @@
       if (badge) {
         if (isMine && isPartner) {
           badge.textContent = '💞 Mutual Match';
-          badge.className = 'tag badge-mutual js-partner-badge';
+          badge.className = 'stat-pill badge-mutual js-partner-badge';
         } else if (isPartner) {
           badge.textContent = '💌 Shared Pick';
-          badge.className = 'tag tag-ok js-partner-badge';
+          badge.className = 'stat-pill good js-partner-badge';
         } else {
           badge.textContent = '';
-          badge.className = 'tag hidden js-partner-badge';
+          badge.className = 'stat-pill hidden js-partner-badge';
         }
       }
     });
@@ -88,11 +87,8 @@
 
   function toggleLike(rank) {
     const key = String(rank);
-    if (likes.has(key)) {
-      likes.delete(key);
-    } else {
-      likes.add(key);
-    }
+    if (likes.has(key)) likes.delete(key);
+    else likes.add(key);
     saveLikes(likes);
     syncUI();
   }
@@ -139,6 +135,52 @@
     }
   });
 
+  // Auto-enhance large activity tables on destination pages with quick search + OPEN filter
+  function initTableFilters() {
+    document.querySelectorAll('.report-body .table-wrapper').forEach((wrap) => {
+      const tbody = wrap.querySelector('tbody');
+      if (!tbody || tbody.rows.length < 8) return;
+      const toolbar = document.createElement('div');
+      toolbar.className = 'table-toolbar';
+
+      const input = document.createElement('input');
+      input.type = 'search';
+      input.placeholder = `Filter ${tbody.rows.length} rows…`;
+      input.setAttribute('aria-label', 'Filter table rows');
+
+      const lbl = document.createElement('label');
+      lbl.className = 'toggle-label';
+      const chk = document.createElement('input');
+      chk.type = 'checkbox';
+      lbl.appendChild(chk);
+      lbl.appendChild(document.createTextNode(' OPEN only'));
+
+      const count = document.createElement('span');
+      count.style.cssText = 'font-size:0.8rem;color:var(--muted);font-weight:600;';
+      count.textContent = `${tbody.rows.length} items`;
+
+      const run = () => {
+        const q = input.value.trim().toLowerCase();
+        let shown = 0;
+        Array.from(tbody.rows).forEach(row => {
+          const text = row.textContent.toLowerCase();
+          const hasOpen = !!row.querySelector('.st-open, .st-likely');
+          const ok = (!q || text.includes(q)) && (!chk.checked || hasOpen);
+          row.classList.toggle('hidden', !ok);
+          if (ok) shown++;
+        });
+        count.textContent = `Showing ${shown} of ${tbody.rows.length}`;
+      };
+      input.addEventListener('input', run);
+      chk.addEventListener('change', run);
+
+      toolbar.appendChild(input);
+      toolbar.appendChild(lbl);
+      toolbar.appendChild(count);
+      wrap.parentNode.insertBefore(toolbar, wrap);
+    });
+  }
+
   window.HolidayLikes = {
     getLikes: () => likes,
     getSharedLikes: () => sharedLikes,
@@ -151,8 +193,9 @@
   };
 
   if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', syncUI);
+    document.addEventListener('DOMContentLoaded', () => { syncUI(); initTableFilters(); });
   } else {
     syncUI();
+    initTableFilters();
   }
 })();
