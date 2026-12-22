@@ -1,9 +1,10 @@
 (function () {
-  const STORAGE_KEY = 'us_holiday_2026_likes_v1';
+  const LIKES_KEY = 'us_holiday_2026_likes_v1';
+  const DISLIKES_KEY = 'us_holiday_2026_dislikes_v1';
 
-  function loadLikes() {
+  function loadSet(key) {
     try {
-      const raw = localStorage.getItem(STORAGE_KEY);
+      const raw = localStorage.getItem(key);
       if (!raw) return new Set();
       const arr = JSON.parse(raw);
       return new Set(Array.isArray(arr) ? arr.map(String) : []);
@@ -12,10 +13,10 @@
     }
   }
 
-  function saveLikes(set) {
+  function saveSet(key, set) {
     try {
       const sorted = Array.from(set).sort((a, b) => Number(a) - Number(b));
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(sorted));
+      localStorage.setItem(key, JSON.stringify(sorted));
     } catch {}
   }
 
@@ -27,10 +28,40 @@
     return new Set(nums);
   }
 
-  let likes = loadLikes();
+  let likes = loadSet(LIKES_KEY);
+  let dislikes = loadSet(DISLIKES_KEY);
   let sharedLikes = parseSharedLikes();
+  let toastTimer = null;
 
-  function updateButton(btn, isLiked) {
+  function showUndoToast(labelText, rank) {
+    let toast = document.getElementById('undoToast');
+    if (!toast) {
+      toast = document.createElement('div');
+      toast.id = 'undoToast';
+      toast.className = 'undo-toast';
+      toast.setAttribute('role', 'status');
+      document.body.appendChild(toast);
+    }
+    toast.innerHTML = '';
+    const msg = document.createElement('span');
+    msg.textContent = labelText;
+    const undoBtn = document.createElement('button');
+    undoBtn.type = 'button';
+    undoBtn.textContent = 'Undo';
+    undoBtn.addEventListener('click', () => {
+      dislikes.delete(String(rank));
+      saveSet(DISLIKES_KEY, dislikes);
+      toast.classList.add('hidden');
+      syncUI();
+    });
+    toast.appendChild(msg);
+    toast.appendChild(undoBtn);
+    toast.classList.remove('hidden');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => toast.classList.add('hidden'), 4500);
+  }
+
+  function updateLikeButton(btn, isLiked) {
     btn.setAttribute('aria-pressed', isLiked ? 'true' : 'false');
     const icon = btn.querySelector('.heart-icon');
     const label = btn.querySelector('.like-label');
@@ -46,23 +77,52 @@
     }
   }
 
+  function updateDislikeButton(btn, isDisliked) {
+    btn.setAttribute('aria-pressed', isDisliked ? 'true' : 'false');
+    const label = btn.querySelector('.dislike-label');
+    if (label) {
+      if (btn.dataset.style === 'hero') {
+        label.textContent = isDisliked ? 'Hidden (Disliked)' : 'Dislike & Hide';
+      } else if (btn.dataset.style === 'compact') {
+        label.textContent = '';
+      } else {
+        label.textContent = isDisliked ? 'Hidden' : 'Hide';
+      }
+    }
+  }
+
   function syncUI() {
     document.querySelectorAll('.like-btn[data-rank]').forEach(btn => {
-      updateButton(btn, likes.has(String(btn.dataset.rank)));
+      updateLikeButton(btn, likes.has(String(btn.dataset.rank)));
+    });
+
+    document.querySelectorAll('.dislike-btn[data-rank]').forEach(btn => {
+      updateDislikeButton(btn, dislikes.has(String(btn.dataset.rank)));
     });
 
     document.querySelectorAll('.js-liked-count').forEach(el => {
       el.textContent = String(likes.size);
     });
 
+    document.querySelectorAll('.js-disliked-count').forEach(el => {
+      el.textContent = String(dislikes.size);
+    });
+
+    document.querySelectorAll('.pick-card[data-rank]').forEach(el => {
+      el.classList.toggle('hidden', dislikes.has(String(el.dataset.rank)));
+    });
+
     document.querySelectorAll('.dest-card[data-rank], #tableBody tr[data-rank]').forEach(el => {
       const r = String(el.dataset.rank);
       const isMine = likes.has(r);
+      const isDisliked = dislikes.has(r);
       const isPartner = sharedLikes.has(r);
       el.dataset.liked = isMine ? '1' : '0';
+      el.dataset.disliked = isDisliked ? '1' : '0';
       el.dataset.partner = isPartner ? '1' : '0';
       el.dataset.mutual = (isMine && isPartner) ? '1' : '0';
       el.classList.toggle('is-liked', isMine);
+      el.classList.toggle('is-disliked', isDisliked);
       el.classList.toggle('is-mutual', isMine && isPartner);
 
       const badge = el.querySelector('.js-partner-badge');
@@ -81,27 +141,64 @@
     });
 
     if (typeof window.__onLikesUpdated === 'function') {
-      window.__onLikesUpdated(likes, sharedLikes);
+      window.__onLikesUpdated(likes, sharedLikes, dislikes);
     }
   }
 
   function toggleLike(rank) {
     const key = String(rank);
-    if (likes.has(key)) likes.delete(key);
-    else likes.add(key);
-    saveLikes(likes);
+    if (likes.has(key)) {
+      likes.delete(key);
+    } else {
+      likes.add(key);
+      if (dislikes.has(key)) {
+        dislikes.delete(key);
+        saveSet(DISLIKES_KEY, dislikes);
+      }
+    }
+    saveSet(LIKES_KEY, likes);
     syncUI();
+  }
+
+  function toggleDislike(rank, name) {
+    const key = String(rank);
+    let nowHidden = false;
+    if (dislikes.has(key)) {
+      dislikes.delete(key);
+    } else {
+      dislikes.add(key);
+      nowHidden = true;
+      if (likes.has(key)) {
+        likes.delete(key);
+        saveSet(LIKES_KEY, likes);
+      }
+    }
+    saveSet(DISLIKES_KEY, dislikes);
+    syncUI();
+    if (nowHidden) {
+      showUndoToast(`Hidden ${name ? `"${name}"` : 'destination'}`, key);
+    }
   }
 
   function clearLikes() {
     likes.clear();
-    saveLikes(likes);
+    saveSet(LIKES_KEY, likes);
+    syncUI();
+  }
+
+  function clearDislikes() {
+    dislikes.clear();
+    saveSet(DISLIKES_KEY, dislikes);
     syncUI();
   }
 
   function mergeSharedIntoLikes() {
-    sharedLikes.forEach(r => likes.add(r));
-    saveLikes(likes);
+    sharedLikes.forEach(r => {
+      likes.add(r);
+      dislikes.delete(r);
+    });
+    saveSet(LIKES_KEY, likes);
+    saveSet(DISLIKES_KEY, dislikes);
     syncUI();
   }
 
@@ -121,16 +218,25 @@
   }
 
   document.addEventListener('click', (e) => {
-    const btn = e.target.closest('.like-btn[data-rank]');
-    if (!btn) return;
-    e.preventDefault();
-    e.stopPropagation();
-    toggleLike(btn.dataset.rank);
+    const likeBtn = e.target.closest('.like-btn[data-rank]');
+    if (likeBtn) {
+      e.preventDefault();
+      e.stopPropagation();
+      toggleLike(likeBtn.dataset.rank);
+      return;
+    }
+    const dislikeBtn = e.target.closest('.dislike-btn[data-rank]');
+    if (dislikeBtn) {
+      e.preventDefault();
+      e.stopPropagation();
+      toggleDislike(dislikeBtn.dataset.rank, dislikeBtn.dataset.name || '');
+    }
   });
 
   window.addEventListener('storage', (e) => {
-    if (e.key === STORAGE_KEY) {
-      likes = loadLikes();
+    if (e.key === LIKES_KEY || e.key === DISLIKES_KEY) {
+      likes = loadSet(LIKES_KEY);
+      dislikes = loadSet(DISLIKES_KEY);
       syncUI();
     }
   });
@@ -183,9 +289,12 @@
 
   window.HolidayLikes = {
     getLikes: () => likes,
+    getDislikes: () => dislikes,
     getSharedLikes: () => sharedLikes,
     toggleLike,
+    toggleDislike,
     clearLikes,
+    clearDislikes,
     mergeSharedIntoLikes,
     dismissShared,
     getShareUrl,

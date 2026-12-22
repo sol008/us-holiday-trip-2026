@@ -88,42 +88,42 @@
       <span class="section-hint">Best fits for a last-minute NYC couple</span>
     </div>
     <div class="picks-grid">
-      <a class="pick-card" href="destinations/las-vegas-red-rock-valley-of-fire-hoover-dam-death-valley.html">
+      <a class="pick-card" data-rank="3" href="destinations/las-vegas-red-rock-valley-of-fire-hoover-dam-death-valley.html">
       <span class="pick-label">Best Last-Minute</span>
       <span class="pick-name">Las Vegas &amp; Desert Parks</span>
       <span class="pick-sub">56°F · 9-rooftop NYE</span>
     </a>
-<a class="pick-card" href="destinations/southern-california-los-angeles-san-diego-palm-springs-joshu.html">
+<a class="pick-card" data-rank="7" href="destinations/southern-california-los-angeles-san-diego-palm-springs-joshu.html">
       <span class="pick-label">Best Warm + Culture</span>
       <span class="pick-name">Southern California</span>
       <span class="pick-sub">66°F · Rose Parade Jan 1</span>
     </a>
-<a class="pick-card" href="destinations/oahu-hawaii-honolulu-waikiki-north-shore.html">
+<a class="pick-card" data-rank="6" href="destinations/oahu-hawaii-honolulu-waikiki-north-shore.html">
       <span class="pick-label">Best Tropical Island</span>
       <span class="pick-name">Oahu, Hawaii</span>
       <span class="pick-sub">80°F · Waikiki fireworks</span>
     </a>
-<a class="pick-card" href="destinations/florida-gulf-coast-other-florida-tampa-st-pete-sarasota-napl.html">
+<a class="pick-card" data-rank="4" href="destinations/florida-gulf-coast-other-florida-tampa-st-pete-sarasota-napl.html">
       <span class="pick-label">Best Warm Road Trip</span>
       <span class="pick-name">Florida Gulf Coast</span>
       <span class="pick-sub">74°F · Manatees &amp; lights</span>
     </a>
-<a class="pick-card" href="destinations/texas-san-antonio-austin-hill-country-fredericksburg-johnson.html">
+<a class="pick-card" data-rank="1" href="destinations/texas-san-antonio-austin-hill-country-fredericksburg-johnson.html">
       <span class="pick-label">Best Music &amp; Lights</span>
       <span class="pick-name">Austin &amp; San Antonio</span>
       <span class="pick-sub">62°F · Medium risk</span>
     </a>
-<a class="pick-card" href="destinations/washington-dc-philadelphia-baltimore-short-train-from-nyc.html">
+<a class="pick-card" data-rank="2" href="destinations/washington-dc-philadelphia-baltimore-short-train-from-nyc.html">
       <span class="pick-label">Best Zero-Flight</span>
       <span class="pick-name">DC, Philly &amp; Baltimore</span>
       <span class="pick-sub">Amtrak · Mummers Parade</span>
     </a>
-<a class="pick-card" href="destinations/new-england-winter-vermont-stowe-woodstock-white-mountains-n.html">
+<a class="pick-card" data-rank="13" href="destinations/new-england-winter-vermont-stowe-woodstock-white-mountains-n.html">
       <span class="pick-label">Best Snow Drive</span>
       <span class="pick-name">New England &amp; Boston</span>
       <span class="pick-sub">Drive · First Night NYE</span>
     </a>
-<a class="pick-card" href="destinations/new-orleans-louisiana.html">
+<a class="pick-card" data-rank="8" href="destinations/new-orleans-louisiana.html">
       <span class="pick-label">Best Food &amp; Vibe</span>
       <span class="pick-name">New Orleans</span>
       <span class="pick-sub">63°F · Bonfires &amp; jazz</span>
@@ -159,6 +159,7 @@
         <label class="toggle-label"><input type="checkbox" id="chkNonstop"> ✈️ Nonstop / Drive</label>
         <label class="toggle-label"><input type="checkbox" id="chkZeroFlight"> 🚗 Zero-Flight</label>
         <label class="toggle-label"><input type="checkbox" id="chkMediumRisk"> 🟢 Medium Risk</label>
+        <label id="lblShowHidden" class="toggle-label hidden"><input type="checkbox" id="chkShowHidden"> 👁️ Show Hidden (<span class="js-disliked-count">0</span>)</label>
       </div>
     </div>
 
@@ -224,10 +225,16 @@
       </details>
 
       <div class="card-footer">
-        <button type="button" class="like-btn" data-rank="1" aria-pressed="false" aria-label="Like Austin, San Antonio &amp; Hill Country">
-          <span class="heart-icon" aria-hidden="true">♡</span>
-          <span class="like-label">Like</span>
-        </button>
+        <div class="vote-group">
+          <button type="button" class="like-btn" data-rank="1" aria-pressed="false" aria-label="Like Austin, San Antonio &amp; Hill Country">
+            <span class="heart-icon" aria-hidden="true">♡</span>
+            <span class="like-label">Like</span>
+          </button>
+          <button type="button" class="dislike-btn" data-rank="1" data-name="Austin, San Antonio &amp; Hill Country" aria-pressed="false" aria-label="Dislike and hide Austin, San Antonio &amp; Hill Country">
+            <span aria-hidden="true">👎</span>
+            <span class="dislike-label">Hide</span>
+          </button>
+        </div>
         <a class="btn-primary" href="destinations/texas-san-antonio-austin-hill-country-fredericksburg-johnson.html">Explore →</a>
       </div>
     </article>
@@ -269,10 +276,16 @@
       </details>
 
       <div class="card-footer">
-        <button type="button" class="like-btn" data-rank="2" aria-pressed="false" aria-label="Like DC, Philadelphia &amp; Baltimore">
-          <span class="heart-icon" aria-hidden="true">♡</span>
-          <span class="like-label">Like</span>
-        </button>
+        <div class="vote-group">
+          <button type="button" class="like-btn" data-rank="2" aria-pressed="false" aria-label="Like DC, Philadelphia &amp; Baltimore">
+            <span class="heart-icon" aria-hidden="true">♡</span>
+            <span class="like-label">Like</span>
+          </button>
+          <button type="button" class="dislike-btn" data-rank="2" data-name="DC, Philadelphia &amp; Baltimore" aria-pressed="false" aria-label="Dislike and hide DC, Philadelphia &amp; Baltimore">
+            <span aria-hidden="true">👎</span>
+            <span class="dislike-label">Hide</span>
+          </button>
+        </div>
         <a class="btn-primary" href="destinations/washington-dc-philadelphia-baltimore-short-train-from-nyc.html">Explore →</a>
       </div>
     </article>
@@ -314,10 +327,16 @@
       </details>
 
       <div class="card-footer">
-        <button type="button" class="like-btn" data-rank="3" aria-pressed="false" aria-label="Like Las Vegas &amp; Desert Parks">
-          <span class="heart-icon" aria-hidden="true">♡</span>
-          <span class="like-label">Like</span>
-        </button>
+        <div class="vote-group">
+          <button type="button" class="like-btn" data-rank="3" aria-pressed="false" aria-label="Like Las Vegas &amp; Desert Parks">
+            <span class="heart-icon" aria-hidden="true">♡</span>
+            <span class="like-label">Like</span>
+          </button>
+          <button type="button" class="dislike-btn" data-rank="3" data-name="Las Vegas &amp; Desert Parks" aria-pressed="false" aria-label="Dislike and hide Las Vegas &amp; Desert Parks">
+            <span aria-hidden="true">👎</span>
+            <span class="dislike-label">Hide</span>
+          </button>
+        </div>
         <a class="btn-primary" href="destinations/las-vegas-red-rock-valley-of-fire-hoover-dam-death-valley.html">Explore →</a>
       </div>
     </article>
@@ -359,10 +378,16 @@
       </details>
 
       <div class="card-footer">
-        <button type="button" class="like-btn" data-rank="4" aria-pressed="false" aria-label="Like Florida Gulf Coast &amp; St. Augustine">
-          <span class="heart-icon" aria-hidden="true">♡</span>
-          <span class="like-label">Like</span>
-        </button>
+        <div class="vote-group">
+          <button type="button" class="like-btn" data-rank="4" aria-pressed="false" aria-label="Like Florida Gulf Coast &amp; St. Augustine">
+            <span class="heart-icon" aria-hidden="true">♡</span>
+            <span class="like-label">Like</span>
+          </button>
+          <button type="button" class="dislike-btn" data-rank="4" data-name="Florida Gulf Coast &amp; St. Augustine" aria-pressed="false" aria-label="Dislike and hide Florida Gulf Coast &amp; St. Augustine">
+            <span aria-hidden="true">👎</span>
+            <span class="dislike-label">Hide</span>
+          </button>
+        </div>
         <a class="btn-primary" href="destinations/florida-gulf-coast-other-florida-tampa-st-pete-sarasota-napl.html">Explore →</a>
       </div>
     </article>
@@ -404,10 +429,16 @@
       </details>
 
       <div class="card-footer">
-        <button type="button" class="like-btn" data-rank="5" aria-pressed="false" aria-label="Like Multi-Stop &amp; Road Trip Combos">
-          <span class="heart-icon" aria-hidden="true">♡</span>
-          <span class="like-label">Like</span>
-        </button>
+        <div class="vote-group">
+          <button type="button" class="like-btn" data-rank="5" aria-pressed="false" aria-label="Like Multi-Stop &amp; Road Trip Combos">
+            <span class="heart-icon" aria-hidden="true">♡</span>
+            <span class="like-label">Like</span>
+          </button>
+          <button type="button" class="dislike-btn" data-rank="5" data-name="Multi-Stop &amp; Road Trip Combos" aria-pressed="false" aria-label="Dislike and hide Multi-Stop &amp; Road Trip Combos">
+            <span aria-hidden="true">👎</span>
+            <span class="dislike-label">Hide</span>
+          </button>
+        </div>
         <a class="btn-primary" href="destinations/road-trip-ideas-from-nyc-multi-stop-combos-e-g-vegas-utah-pa.html">Explore →</a>
       </div>
     </article>
@@ -449,10 +480,16 @@
       </details>
 
       <div class="card-footer">
-        <button type="button" class="like-btn" data-rank="6" aria-pressed="false" aria-label="Like Oahu, Hawaii">
-          <span class="heart-icon" aria-hidden="true">♡</span>
-          <span class="like-label">Like</span>
-        </button>
+        <div class="vote-group">
+          <button type="button" class="like-btn" data-rank="6" aria-pressed="false" aria-label="Like Oahu, Hawaii">
+            <span class="heart-icon" aria-hidden="true">♡</span>
+            <span class="like-label">Like</span>
+          </button>
+          <button type="button" class="dislike-btn" data-rank="6" data-name="Oahu, Hawaii" aria-pressed="false" aria-label="Dislike and hide Oahu, Hawaii">
+            <span aria-hidden="true">👎</span>
+            <span class="dislike-label">Hide</span>
+          </button>
+        </div>
         <a class="btn-primary" href="destinations/oahu-hawaii-honolulu-waikiki-north-shore.html">Explore →</a>
       </div>
     </article>
@@ -494,10 +531,16 @@
       </details>
 
       <div class="card-footer">
-        <button type="button" class="like-btn" data-rank="7" aria-pressed="false" aria-label="Like Southern California">
-          <span class="heart-icon" aria-hidden="true">♡</span>
-          <span class="like-label">Like</span>
-        </button>
+        <div class="vote-group">
+          <button type="button" class="like-btn" data-rank="7" aria-pressed="false" aria-label="Like Southern California">
+            <span class="heart-icon" aria-hidden="true">♡</span>
+            <span class="like-label">Like</span>
+          </button>
+          <button type="button" class="dislike-btn" data-rank="7" data-name="Southern California" aria-pressed="false" aria-label="Dislike and hide Southern California">
+            <span aria-hidden="true">👎</span>
+            <span class="dislike-label">Hide</span>
+          </button>
+        </div>
         <a class="btn-primary" href="destinations/southern-california-los-angeles-san-diego-palm-springs-joshu.html">Explore →</a>
       </div>
     </article>
@@ -539,10 +582,16 @@
       </details>
 
       <div class="card-footer">
-        <button type="button" class="like-btn" data-rank="8" aria-pressed="false" aria-label="Like New Orleans">
-          <span class="heart-icon" aria-hidden="true">♡</span>
-          <span class="like-label">Like</span>
-        </button>
+        <div class="vote-group">
+          <button type="button" class="like-btn" data-rank="8" aria-pressed="false" aria-label="Like New Orleans">
+            <span class="heart-icon" aria-hidden="true">♡</span>
+            <span class="like-label">Like</span>
+          </button>
+          <button type="button" class="dislike-btn" data-rank="8" data-name="New Orleans" aria-pressed="false" aria-label="Dislike and hide New Orleans">
+            <span aria-hidden="true">👎</span>
+            <span class="dislike-label">Hide</span>
+          </button>
+        </div>
         <a class="btn-primary" href="destinations/new-orleans-louisiana.html">Explore →</a>
       </div>
     </article>
@@ -584,10 +633,16 @@
       </details>
 
       <div class="card-footer">
-        <button type="button" class="like-btn" data-rank="9" aria-pressed="false" aria-label="Like New York City Staycation">
-          <span class="heart-icon" aria-hidden="true">♡</span>
-          <span class="like-label">Like</span>
-        </button>
+        <div class="vote-group">
+          <button type="button" class="like-btn" data-rank="9" aria-pressed="false" aria-label="Like New York City Staycation">
+            <span class="heart-icon" aria-hidden="true">♡</span>
+            <span class="like-label">Like</span>
+          </button>
+          <button type="button" class="dislike-btn" data-rank="9" data-name="New York City Staycation" aria-pressed="false" aria-label="Dislike and hide New York City Staycation">
+            <span aria-hidden="true">👎</span>
+            <span class="dislike-label">Hide</span>
+          </button>
+        </div>
         <a class="btn-primary" href="destinations/new-york-city-holiday-staycation-for-nyc-area-couple.html">Explore →</a>
       </div>
     </article>
@@ -629,10 +684,16 @@
       </details>
 
       <div class="card-footer">
-        <button type="button" class="like-btn" data-rank="10" aria-pressed="false" aria-label="Like Arizona: Scottsdale, Sedona &amp; Grand Canyon">
-          <span class="heart-icon" aria-hidden="true">♡</span>
-          <span class="like-label">Like</span>
-        </button>
+        <div class="vote-group">
+          <button type="button" class="like-btn" data-rank="10" aria-pressed="false" aria-label="Like Arizona: Scottsdale, Sedona &amp; Grand Canyon">
+            <span class="heart-icon" aria-hidden="true">♡</span>
+            <span class="like-label">Like</span>
+          </button>
+          <button type="button" class="dislike-btn" data-rank="10" data-name="Arizona: Scottsdale, Sedona &amp; Grand Canyon" aria-pressed="false" aria-label="Dislike and hide Arizona: Scottsdale, Sedona &amp; Grand Canyon">
+            <span aria-hidden="true">👎</span>
+            <span class="dislike-label">Hide</span>
+          </button>
+        </div>
         <a class="btn-primary" href="destinations/arizona-phoenix-scottsdale-sedona-grand-canyon-tucson.html">Explore →</a>
       </div>
     </article>
@@ -674,10 +735,16 @@
       </details>
 
       <div class="card-footer">
-        <button type="button" class="like-btn" data-rank="11" aria-pressed="false" aria-label="Like Charleston, Savannah &amp; Asheville">
-          <span class="heart-icon" aria-hidden="true">♡</span>
-          <span class="like-label">Like</span>
-        </button>
+        <div class="vote-group">
+          <button type="button" class="like-btn" data-rank="11" aria-pressed="false" aria-label="Like Charleston, Savannah &amp; Asheville">
+            <span class="heart-icon" aria-hidden="true">♡</span>
+            <span class="like-label">Like</span>
+          </button>
+          <button type="button" class="dislike-btn" data-rank="11" data-name="Charleston, Savannah &amp; Asheville" aria-pressed="false" aria-label="Dislike and hide Charleston, Savannah &amp; Asheville">
+            <span aria-hidden="true">👎</span>
+            <span class="dislike-label">Hide</span>
+          </button>
+        </div>
         <a class="btn-primary" href="destinations/charleston-sc-savannah-ga-hilton-head-asheville-nc-biltmore-.html">Explore →</a>
       </div>
     </article>
@@ -719,10 +786,16 @@
       </details>
 
       <div class="card-footer">
-        <button type="button" class="like-btn" data-rank="12" aria-pressed="false" aria-label="Like Nashville &amp; Great Smoky Mountains">
-          <span class="heart-icon" aria-hidden="true">♡</span>
-          <span class="like-label">Like</span>
-        </button>
+        <div class="vote-group">
+          <button type="button" class="like-btn" data-rank="12" aria-pressed="false" aria-label="Like Nashville &amp; Great Smoky Mountains">
+            <span class="heart-icon" aria-hidden="true">♡</span>
+            <span class="like-label">Like</span>
+          </button>
+          <button type="button" class="dislike-btn" data-rank="12" data-name="Nashville &amp; Great Smoky Mountains" aria-pressed="false" aria-label="Dislike and hide Nashville &amp; Great Smoky Mountains">
+            <span aria-hidden="true">👎</span>
+            <span class="dislike-label">Hide</span>
+          </button>
+        </div>
         <a class="btn-primary" href="destinations/nashville-gatlinburg-pigeon-forge-great-smoky-mountains.html">Explore →</a>
       </div>
     </article>
@@ -764,10 +837,16 @@
       </details>
 
       <div class="card-footer">
-        <button type="button" class="like-btn" data-rank="13" aria-pressed="false" aria-label="Like New England Winter &amp; Boston">
-          <span class="heart-icon" aria-hidden="true">♡</span>
-          <span class="like-label">Like</span>
-        </button>
+        <div class="vote-group">
+          <button type="button" class="like-btn" data-rank="13" aria-pressed="false" aria-label="Like New England Winter &amp; Boston">
+            <span class="heart-icon" aria-hidden="true">♡</span>
+            <span class="like-label">Like</span>
+          </button>
+          <button type="button" class="dislike-btn" data-rank="13" data-name="New England Winter &amp; Boston" aria-pressed="false" aria-label="Dislike and hide New England Winter &amp; Boston">
+            <span aria-hidden="true">👎</span>
+            <span class="dislike-label">Hide</span>
+          </button>
+        </div>
         <a class="btn-primary" href="destinations/new-england-winter-vermont-stowe-woodstock-white-mountains-n.html">Explore →</a>
       </div>
     </article>
@@ -809,10 +888,16 @@
       </details>
 
       <div class="card-footer">
-        <button type="button" class="like-btn" data-rank="14" aria-pressed="false" aria-label="Like Chicago">
-          <span class="heart-icon" aria-hidden="true">♡</span>
-          <span class="like-label">Like</span>
-        </button>
+        <div class="vote-group">
+          <button type="button" class="like-btn" data-rank="14" aria-pressed="false" aria-label="Like Chicago">
+            <span class="heart-icon" aria-hidden="true">♡</span>
+            <span class="like-label">Like</span>
+          </button>
+          <button type="button" class="dislike-btn" data-rank="14" data-name="Chicago" aria-pressed="false" aria-label="Dislike and hide Chicago">
+            <span aria-hidden="true">👎</span>
+            <span class="dislike-label">Hide</span>
+          </button>
+        </div>
         <a class="btn-primary" href="destinations/chicago-illinois.html">Explore →</a>
       </div>
     </article>
@@ -854,10 +939,16 @@
       </details>
 
       <div class="card-footer">
-        <button type="button" class="like-btn" data-rank="15" aria-pressed="false" aria-label="Like Alaska: Northern Lights &amp; Glaciers">
-          <span class="heart-icon" aria-hidden="true">♡</span>
-          <span class="like-label">Like</span>
-        </button>
+        <div class="vote-group">
+          <button type="button" class="like-btn" data-rank="15" aria-pressed="false" aria-label="Like Alaska: Northern Lights &amp; Glaciers">
+            <span class="heart-icon" aria-hidden="true">♡</span>
+            <span class="like-label">Like</span>
+          </button>
+          <button type="button" class="dislike-btn" data-rank="15" data-name="Alaska: Northern Lights &amp; Glaciers" aria-pressed="false" aria-label="Dislike and hide Alaska: Northern Lights &amp; Glaciers">
+            <span aria-hidden="true">👎</span>
+            <span class="dislike-label">Hide</span>
+          </button>
+        </div>
         <a class="btn-primary" href="destinations/alaska-fairbanks-chena-hot-springs-anchorage-girdwood.html">Explore →</a>
       </div>
     </article>
@@ -899,10 +990,16 @@
       </details>
 
       <div class="card-footer">
-        <button type="button" class="like-btn" data-rank="16" aria-pressed="false" aria-label="Like Big Sky, Bozeman &amp; Yellowstone North">
-          <span class="heart-icon" aria-hidden="true">♡</span>
-          <span class="like-label">Like</span>
-        </button>
+        <div class="vote-group">
+          <button type="button" class="like-btn" data-rank="16" aria-pressed="false" aria-label="Like Big Sky, Bozeman &amp; Yellowstone North">
+            <span class="heart-icon" aria-hidden="true">♡</span>
+            <span class="like-label">Like</span>
+          </button>
+          <button type="button" class="dislike-btn" data-rank="16" data-name="Big Sky, Bozeman &amp; Yellowstone North" aria-pressed="false" aria-label="Dislike and hide Big Sky, Bozeman &amp; Yellowstone North">
+            <span aria-hidden="true">👎</span>
+            <span class="dislike-label">Hide</span>
+          </button>
+        </div>
         <a class="btn-primary" href="destinations/big-sky-whitefish-montana-sun-valley-idaho-glacier-np-winter.html">Explore →</a>
       </div>
     </article>
@@ -944,10 +1041,16 @@
       </details>
 
       <div class="card-footer">
-        <button type="button" class="like-btn" data-rank="17" aria-pressed="false" aria-label="Like Colorado Ski Towns &amp; Denver">
-          <span class="heart-icon" aria-hidden="true">♡</span>
-          <span class="like-label">Like</span>
-        </button>
+        <div class="vote-group">
+          <button type="button" class="like-btn" data-rank="17" aria-pressed="false" aria-label="Like Colorado Ski Towns &amp; Denver">
+            <span class="heart-icon" aria-hidden="true">♡</span>
+            <span class="like-label">Like</span>
+          </button>
+          <button type="button" class="dislike-btn" data-rank="17" data-name="Colorado Ski Towns &amp; Denver" aria-pressed="false" aria-label="Dislike and hide Colorado Ski Towns &amp; Denver">
+            <span aria-hidden="true">👎</span>
+            <span class="dislike-label">Hide</span>
+          </button>
+        </div>
         <a class="btn-primary" href="destinations/colorado-ski-towns-aspen-vail-breckenridge-telluride-steambo.html">Explore →</a>
       </div>
     </article>
@@ -989,10 +1092,16 @@
       </details>
 
       <div class="card-footer">
-        <button type="button" class="like-btn" data-rank="18" aria-pressed="false" aria-label="Like Jackson Hole &amp; Winter Yellowstone">
-          <span class="heart-icon" aria-hidden="true">♡</span>
-          <span class="like-label">Like</span>
-        </button>
+        <div class="vote-group">
+          <button type="button" class="like-btn" data-rank="18" aria-pressed="false" aria-label="Like Jackson Hole &amp; Winter Yellowstone">
+            <span class="heart-icon" aria-hidden="true">♡</span>
+            <span class="like-label">Like</span>
+          </button>
+          <button type="button" class="dislike-btn" data-rank="18" data-name="Jackson Hole &amp; Winter Yellowstone" aria-pressed="false" aria-label="Dislike and hide Jackson Hole &amp; Winter Yellowstone">
+            <span aria-hidden="true">👎</span>
+            <span class="dislike-label">Hide</span>
+          </button>
+        </div>
         <a class="btn-primary" href="destinations/jackson-hole-wyoming-yellowstone-winter-snowcoach-old-faithf.html">Explore →</a>
       </div>
     </article>
@@ -1034,10 +1143,16 @@
       </details>
 
       <div class="card-footer">
-        <button type="button" class="like-btn" data-rank="19" aria-pressed="false" aria-label="Like Lake Tahoe &amp; Mammoth Lakes">
-          <span class="heart-icon" aria-hidden="true">♡</span>
-          <span class="like-label">Like</span>
-        </button>
+        <div class="vote-group">
+          <button type="button" class="like-btn" data-rank="19" aria-pressed="false" aria-label="Like Lake Tahoe &amp; Mammoth Lakes">
+            <span class="heart-icon" aria-hidden="true">♡</span>
+            <span class="like-label">Like</span>
+          </button>
+          <button type="button" class="dislike-btn" data-rank="19" data-name="Lake Tahoe &amp; Mammoth Lakes" aria-pressed="false" aria-label="Dislike and hide Lake Tahoe &amp; Mammoth Lakes">
+            <span aria-hidden="true">👎</span>
+            <span class="dislike-label">Hide</span>
+          </button>
+        </div>
         <a class="btn-primary" href="destinations/lake-tahoe-mammoth-lakes-california-nevada.html">Explore →</a>
       </div>
     </article>
@@ -1079,10 +1194,16 @@
       </details>
 
       <div class="card-footer">
-        <button type="button" class="like-btn" data-rank="20" aria-pressed="false" aria-label="Like Maui, Hawaii">
-          <span class="heart-icon" aria-hidden="true">♡</span>
-          <span class="like-label">Like</span>
-        </button>
+        <div class="vote-group">
+          <button type="button" class="like-btn" data-rank="20" aria-pressed="false" aria-label="Like Maui, Hawaii">
+            <span class="heart-icon" aria-hidden="true">♡</span>
+            <span class="like-label">Like</span>
+          </button>
+          <button type="button" class="dislike-btn" data-rank="20" data-name="Maui, Hawaii" aria-pressed="false" aria-label="Dislike and hide Maui, Hawaii">
+            <span aria-hidden="true">👎</span>
+            <span class="dislike-label">Hide</span>
+          </button>
+        </div>
         <a class="btn-primary" href="destinations/maui-hawaii.html">Explore →</a>
       </div>
     </article>
@@ -1124,10 +1245,16 @@
       </details>
 
       <div class="card-footer">
-        <button type="button" class="like-btn" data-rank="21" aria-pressed="false" aria-label="Like Miami &amp; Florida Keys">
-          <span class="heart-icon" aria-hidden="true">♡</span>
-          <span class="like-label">Like</span>
-        </button>
+        <div class="vote-group">
+          <button type="button" class="like-btn" data-rank="21" aria-pressed="false" aria-label="Like Miami &amp; Florida Keys">
+            <span class="heart-icon" aria-hidden="true">♡</span>
+            <span class="like-label">Like</span>
+          </button>
+          <button type="button" class="dislike-btn" data-rank="21" data-name="Miami &amp; Florida Keys" aria-pressed="false" aria-label="Dislike and hide Miami &amp; Florida Keys">
+            <span aria-hidden="true">👎</span>
+            <span class="dislike-label">Hide</span>
+          </button>
+        </div>
         <a class="btn-primary" href="destinations/miami-florida-keys-incl-key-west-dry-tortugas.html">Explore →</a>
       </div>
     </article>
@@ -1169,10 +1296,16 @@
       </details>
 
       <div class="card-footer">
-        <button type="button" class="like-btn" data-rank="22" aria-pressed="false" aria-label="Like Orlando Theme Parks">
-          <span class="heart-icon" aria-hidden="true">♡</span>
-          <span class="like-label">Like</span>
-        </button>
+        <div class="vote-group">
+          <button type="button" class="like-btn" data-rank="22" aria-pressed="false" aria-label="Like Orlando Theme Parks">
+            <span class="heart-icon" aria-hidden="true">♡</span>
+            <span class="like-label">Like</span>
+          </button>
+          <button type="button" class="dislike-btn" data-rank="22" data-name="Orlando Theme Parks" aria-pressed="false" aria-label="Dislike and hide Orlando Theme Parks">
+            <span aria-hidden="true">👎</span>
+            <span class="dislike-label">Hide</span>
+          </button>
+        </div>
         <a class="btn-primary" href="destinations/orlando-florida-walt-disney-world-universal-incl-epic-univer.html">Explore →</a>
       </div>
     </article>
@@ -1214,10 +1347,16 @@
       </details>
 
       <div class="card-footer">
-        <button type="button" class="like-btn" data-rank="23" aria-pressed="false" aria-label="Like Puerto Rico">
-          <span class="heart-icon" aria-hidden="true">♡</span>
-          <span class="like-label">Like</span>
-        </button>
+        <div class="vote-group">
+          <button type="button" class="like-btn" data-rank="23" aria-pressed="false" aria-label="Like Puerto Rico">
+            <span class="heart-icon" aria-hidden="true">♡</span>
+            <span class="like-label">Like</span>
+          </button>
+          <button type="button" class="dislike-btn" data-rank="23" data-name="Puerto Rico" aria-pressed="false" aria-label="Dislike and hide Puerto Rico">
+            <span aria-hidden="true">👎</span>
+            <span class="dislike-label">Hide</span>
+          </button>
+        </div>
         <a class="btn-primary" href="destinations/puerto-rico-san-juan-vieques-bioluminescent-bay-el-yunque-cu.html">Explore →</a>
       </div>
     </article>
@@ -1259,10 +1398,16 @@
       </details>
 
       <div class="card-footer">
-        <button type="button" class="like-btn" data-rank="24" aria-pressed="false" aria-label="Like San Francisco, Napa &amp; Big Sur">
-          <span class="heart-icon" aria-hidden="true">♡</span>
-          <span class="like-label">Like</span>
-        </button>
+        <div class="vote-group">
+          <button type="button" class="like-btn" data-rank="24" aria-pressed="false" aria-label="Like San Francisco, Napa &amp; Big Sur">
+            <span class="heart-icon" aria-hidden="true">♡</span>
+            <span class="like-label">Like</span>
+          </button>
+          <button type="button" class="dislike-btn" data-rank="24" data-name="San Francisco, Napa &amp; Big Sur" aria-pressed="false" aria-label="Dislike and hide San Francisco, Napa &amp; Big Sur">
+            <span aria-hidden="true">👎</span>
+            <span class="dislike-label">Hide</span>
+          </button>
+        </div>
         <a class="btn-primary" href="destinations/san-francisco-napa-sonoma-big-sur-monterey-carmel.html">Explore →</a>
       </div>
     </article>
@@ -1304,10 +1449,16 @@
       </details>
 
       <div class="card-footer">
-        <button type="button" class="like-btn" data-rank="25" aria-pressed="false" aria-label="Like Santa Fe, Taos &amp; Albuquerque">
-          <span class="heart-icon" aria-hidden="true">♡</span>
-          <span class="like-label">Like</span>
-        </button>
+        <div class="vote-group">
+          <button type="button" class="like-btn" data-rank="25" aria-pressed="false" aria-label="Like Santa Fe, Taos &amp; Albuquerque">
+            <span class="heart-icon" aria-hidden="true">♡</span>
+            <span class="like-label">Like</span>
+          </button>
+          <button type="button" class="dislike-btn" data-rank="25" data-name="Santa Fe, Taos &amp; Albuquerque" aria-pressed="false" aria-label="Dislike and hide Santa Fe, Taos &amp; Albuquerque">
+            <span aria-hidden="true">👎</span>
+            <span class="dislike-label">Hide</span>
+          </button>
+        </div>
         <a class="btn-primary" href="destinations/new-mexico-santa-fe-taos-albuquerque.html">Explore →</a>
       </div>
     </article>
@@ -1349,10 +1500,16 @@
       </details>
 
       <div class="card-footer">
-        <button type="button" class="like-btn" data-rank="26" aria-pressed="false" aria-label="Like Seattle, Leavenworth &amp; Oregon Coast">
-          <span class="heart-icon" aria-hidden="true">♡</span>
-          <span class="like-label">Like</span>
-        </button>
+        <div class="vote-group">
+          <button type="button" class="like-btn" data-rank="26" aria-pressed="false" aria-label="Like Seattle, Leavenworth &amp; Oregon Coast">
+            <span class="heart-icon" aria-hidden="true">♡</span>
+            <span class="like-label">Like</span>
+          </button>
+          <button type="button" class="dislike-btn" data-rank="26" data-name="Seattle, Leavenworth &amp; Oregon Coast" aria-pressed="false" aria-label="Dislike and hide Seattle, Leavenworth &amp; Oregon Coast">
+            <span aria-hidden="true">👎</span>
+            <span class="dislike-label">Hide</span>
+          </button>
+        </div>
         <a class="btn-primary" href="destinations/pacific-northwest-seattle-leavenworth-bavarian-christmas-vil.html">Explore →</a>
       </div>
     </article>
@@ -1394,10 +1551,16 @@
       </details>
 
       <div class="card-footer">
-        <button type="button" class="like-btn" data-rank="27" aria-pressed="false" aria-label="Like US Virgin Islands">
-          <span class="heart-icon" aria-hidden="true">♡</span>
-          <span class="like-label">Like</span>
-        </button>
+        <div class="vote-group">
+          <button type="button" class="like-btn" data-rank="27" aria-pressed="false" aria-label="Like US Virgin Islands">
+            <span class="heart-icon" aria-hidden="true">♡</span>
+            <span class="like-label">Like</span>
+          </button>
+          <button type="button" class="dislike-btn" data-rank="27" data-name="US Virgin Islands" aria-pressed="false" aria-label="Dislike and hide US Virgin Islands">
+            <span aria-hidden="true">👎</span>
+            <span class="dislike-label">Hide</span>
+          </button>
+        </div>
         <a class="btn-primary" href="destinations/us-virgin-islands-st-thomas-st-john-st-croix.html">Explore →</a>
       </div>
     </article>
@@ -1439,10 +1602,16 @@
       </details>
 
       <div class="card-footer">
-        <button type="button" class="like-btn" data-rank="28" aria-pressed="false" aria-label="Like Utah: Park City, SLC &amp; Red Rocks">
-          <span class="heart-icon" aria-hidden="true">♡</span>
-          <span class="like-label">Like</span>
-        </button>
+        <div class="vote-group">
+          <button type="button" class="like-btn" data-rank="28" aria-pressed="false" aria-label="Like Utah: Park City, SLC &amp; Red Rocks">
+            <span class="heart-icon" aria-hidden="true">♡</span>
+            <span class="like-label">Like</span>
+          </button>
+          <button type="button" class="dislike-btn" data-rank="28" data-name="Utah: Park City, SLC &amp; Red Rocks" aria-pressed="false" aria-label="Dislike and hide Utah: Park City, SLC &amp; Red Rocks">
+            <span aria-hidden="true">👎</span>
+            <span class="dislike-label">Hide</span>
+          </button>
+        </div>
         <a class="btn-primary" href="destinations/utah-park-city-salt-lake-city-zion-bryce-arches-winter.html">Explore →</a>
       </div>
     </article>
@@ -1484,10 +1653,16 @@
       </details>
 
       <div class="card-footer">
-        <button type="button" class="like-btn" data-rank="29" aria-pressed="false" aria-label="Like Big Island, Hawaii">
-          <span class="heart-icon" aria-hidden="true">♡</span>
-          <span class="like-label">Like</span>
-        </button>
+        <div class="vote-group">
+          <button type="button" class="like-btn" data-rank="29" aria-pressed="false" aria-label="Like Big Island, Hawaii">
+            <span class="heart-icon" aria-hidden="true">♡</span>
+            <span class="like-label">Like</span>
+          </button>
+          <button type="button" class="dislike-btn" data-rank="29" data-name="Big Island, Hawaii" aria-pressed="false" aria-label="Dislike and hide Big Island, Hawaii">
+            <span aria-hidden="true">👎</span>
+            <span class="dislike-label">Hide</span>
+          </button>
+        </div>
         <a class="btn-primary" href="destinations/big-island-hawaii.html">Explore →</a>
       </div>
     </article>
@@ -1529,10 +1704,16 @@
       </details>
 
       <div class="card-footer">
-        <button type="button" class="like-btn" data-rank="30" aria-pressed="false" aria-label="Like Kauai, Hawaii">
-          <span class="heart-icon" aria-hidden="true">♡</span>
-          <span class="like-label">Like</span>
-        </button>
+        <div class="vote-group">
+          <button type="button" class="like-btn" data-rank="30" aria-pressed="false" aria-label="Like Kauai, Hawaii">
+            <span class="heart-icon" aria-hidden="true">♡</span>
+            <span class="like-label">Like</span>
+          </button>
+          <button type="button" class="dislike-btn" data-rank="30" data-name="Kauai, Hawaii" aria-pressed="false" aria-label="Dislike and hide Kauai, Hawaii">
+            <span aria-hidden="true">👎</span>
+            <span class="dislike-label">Hide</span>
+          </button>
+        </div>
         <a class="btn-primary" href="destinations/kauai-hawaii.html">Explore →</a>
       </div>
     </article>
@@ -1542,7 +1723,7 @@
       <table>
         <thead>
           <tr>
-            <th>Like</th>
+            <th>Vote</th>
             <th>Destination</th>
             <th>Fit</th>
             <th>Temp</th>
@@ -1564,9 +1745,14 @@
       data-rank="1"
       data-search="austin, san antonio &amp; hill country river walk · fredericksburg · johnson city · ottine springs texas: san antonio / austin / hill country (fredericksburg, johnson city lights) 2m+ hill country lights, michelin bbq &amp; wineries, 102°f mineral hot springs, alamo bowl, and huge live-music nye. river walk lights, go rio cruises &amp; sa zoo lights open dec 25 (austin trail of lights ends dec 23!). free shakey graves concert + fireworks on lady bird lake, or san antonio celebrate sa + jan 1 barton springs plunge. 62°f crisp 4h nonstop san antonio river walk holiday lights (200,000+ cypress lights, go rio cruise) paired with historic pearl / hotel emma &amp; unesco san antonio missions hill country lights &amp; wine loop: johnson city lights spectacular (2m+ lights), fredericksburg german christmas nights of lights, us-290 wineries &amp; enchanted rock hike big new year&#x27;s eve fireworks &amp; live music: austin&#x27;s new year at auditorium shores (shakey graves + lady bird lake fireworks) or san antonio&#x27;s celebrate sa + gruene hall / acl live shows texas culinary, bbq &amp; hot springs: michelin-starred bbq/dining (franklin, interstellar, leroy &amp; lewis, mixtli, barley swine) + a winter soak in ottine mineral springs&#x27; natural 102°f artesian pools 2026 holiday exclusives: austin trail of lights (final night dec 23!), valero alamo bowl (dec 29, oregon vs. houston), and the jan 1 sos polar bear splash at 68–70°f barton springs pool">
       <td>
-        <button type="button" class="like-btn like-btn-compact" data-rank="1" data-style="compact" aria-pressed="false" aria-label="Like Austin, San Antonio &amp; Hill Country">
-          <span class="heart-icon" aria-hidden="true">♡</span>
-        </button>
+        <div class="vote-group">
+          <button type="button" class="like-btn like-btn-compact" data-rank="1" data-style="compact" aria-pressed="false" aria-label="Like Austin, San Antonio &amp; Hill Country">
+            <span class="heart-icon" aria-hidden="true">♡</span>
+          </button>
+          <button type="button" class="dislike-btn dislike-btn-compact" data-rank="1" data-name="Austin, San Antonio &amp; Hill Country" data-style="compact" aria-pressed="false" aria-label="Dislike and hide Austin, San Antonio &amp; Hill Country">
+            <span aria-hidden="true">👎</span>
+          </button>
+        </div>
       </td>
       <td><a href="destinations/texas-san-antonio-austin-hill-country-fredericksburg-johnson.html"><strong>Austin, San Antonio &amp; Hill Country</strong></a> <span class="stat-pill hidden js-partner-badge"></span></td>
       <td><span class="score-badge">8.5</span></td>
@@ -1586,9 +1772,14 @@
       data-rank="2"
       data-search="dc, philadelphia &amp; baltimore northeast corridor by amtrak or car washington dc + philadelphia + baltimore (northeast corridor) zero-flight rail trip with reverse-peak christmas hotel deals, free smithsonians, philly nye fireworks, and mummers parade. empty national mall, national christmas tree, mount vernon &amp; enchant dc open dec 25 (smithsonians closed dec 25). two free delaware river fireworks (6 pm &amp; midnight) in philly, then wake up for the jan 1 mummers parade. 45°f crisp amtrak 1.5–3.5h philadelphia&#x27;s twin delaware river nye fireworks (6 pm rocky 50th anniversary + midnight) followed by the jan 1 mummers parade christmas day in d.c.: peaceful empty national mall, national christmas tree, george washington&#x27;s mount vernon (open 365 days), enchant dc light maze, and old ebbitt grill america250 semiquincentennial blockbusters in philadelphia (newly reopened first bank of the us, museum of the american revolution, pma&#x27;s &#x27;a nation of artists&#x27;, mütter museum before dec 31 close) smithsonian museums + newly reopened hiroshi sugimoto hirshhorn sculpture garden (opened oct 31, 2026) + broadway&#x27;s &#x27;hamilton&#x27; at the national theatre in d.c. holiday light &amp; market extravaganza: longwood gardens (&#x27;a longwood christmas&#x27;), u.s. botanic garden &#x27;season&#x27;s greenings&#x27;, baltimore&#x27;s miracle on 34th street &amp; extended christmas village, and gaylord national &#x27;ice!&#x27;">
       <td>
-        <button type="button" class="like-btn like-btn-compact" data-rank="2" data-style="compact" aria-pressed="false" aria-label="Like DC, Philadelphia &amp; Baltimore">
-          <span class="heart-icon" aria-hidden="true">♡</span>
-        </button>
+        <div class="vote-group">
+          <button type="button" class="like-btn like-btn-compact" data-rank="2" data-style="compact" aria-pressed="false" aria-label="Like DC, Philadelphia &amp; Baltimore">
+            <span class="heart-icon" aria-hidden="true">♡</span>
+          </button>
+          <button type="button" class="dislike-btn dislike-btn-compact" data-rank="2" data-name="DC, Philadelphia &amp; Baltimore" data-style="compact" aria-pressed="false" aria-label="Dislike and hide DC, Philadelphia &amp; Baltimore">
+            <span aria-hidden="true">👎</span>
+          </button>
+        </div>
       </td>
       <td><a href="destinations/washington-dc-philadelphia-baltimore-short-train-from-nyc.html"><strong>DC, Philadelphia &amp; Baltimore</strong></a> <span class="stat-pill hidden js-partner-badge"></span></td>
       <td><span class="score-badge">8.5</span></td>
@@ -1608,9 +1799,14 @@
       data-rank="3"
       data-search="las vegas &amp; desert parks the strip · red rock · valley of fire · death valley las vegas + red rock / valley of fire / hoover dam / death valley bargain luxury rooms for christmas, prime desert hiking (plus refilled lake manly), and america&#x27;s biggest strip nye fireworks. strip fine dining &amp; cirque &#x27;o&#x27; stay open dec 25; 24/7 bellagio conservatory &amp; fontainebleau ice rink. strip closes to cars for 9 synchronized rooftop fireworks at midnight + backstreet boys at sphere. 56°f sunny 5.5h nonstop watch &#x27;america&#x27;s party&#x27; (9 synchronized strip rooftop fireworks at midnight) from the strat level 108, circa&#x27;s legacy club, or the pedestrian-only strip—paired with backstreet boys or the wizard of oz at sphere. explore valley of fire state park&#x27;s fire wave &amp; white domes loop (all summer-closed trails open in crisp 58°f winter sun; visit fri–sun while the west entrance is open) plus red rock canyon&#x27;s 13-mile scenic drive. witness the rare, newly refilled ephemeral lake manly at death valley&#x27;s badwater basin (from dec 1–2, 2026 rains) alongside zabriskie point and mesquite flat sand dunes (avoiding flood-closed artist&#x27;s drive/dante&#x27;s view). celebrate christmas eve &amp; day vegas-style: bellagio conservatory &#x27;postcards from christmas&#x27;, skating at fontainebleau&#x27;s oasis ice rink, eiffel tower restaurant or rpm italian holiday dinner, and cirque du soleil &#x27;o&#x27; or absinthe. take a desert-to-water or desert-to-snow day trip: hoover dam + winter kayaking to emerald cave (willow beach) or goldstrike hot springs hike, or ski lee canyon&#x27;s brand-new wild west bowl expansion just 45 minutes from the strip.">
       <td>
-        <button type="button" class="like-btn like-btn-compact" data-rank="3" data-style="compact" aria-pressed="false" aria-label="Like Las Vegas &amp; Desert Parks">
-          <span class="heart-icon" aria-hidden="true">♡</span>
-        </button>
+        <div class="vote-group">
+          <button type="button" class="like-btn like-btn-compact" data-rank="3" data-style="compact" aria-pressed="false" aria-label="Like Las Vegas &amp; Desert Parks">
+            <span class="heart-icon" aria-hidden="true">♡</span>
+          </button>
+          <button type="button" class="dislike-btn dislike-btn-compact" data-rank="3" data-name="Las Vegas &amp; Desert Parks" data-style="compact" aria-pressed="false" aria-label="Dislike and hide Las Vegas &amp; Desert Parks">
+            <span aria-hidden="true">👎</span>
+          </button>
+        </div>
       </td>
       <td><a href="destinations/las-vegas-red-rock-valley-of-fire-hoover-dam-death-valley.html"><strong>Las Vegas &amp; Desert Parks</strong></a> <span class="stat-pill hidden js-partner-badge"></span></td>
       <td><span class="score-badge">8.5</span></td>
@@ -1630,9 +1826,14 @@
       data-rank="4"
       data-search="florida gulf coast &amp; st. augustine tampa · st. pete · sarasota · crystal river · st. augustine florida gulf coast + st. augustine (tampa/st. pete, sarasota, naples, sanibel/fort myers, crystal river, st. augustine) swim with wild manatees, stroll 3m lights in st. augustine, and catch huge gulf coast waterfront nye fireworks. enchant christmas (thru dec 27), ybor city feasts, and open dec 25 florida aquarium &amp; corkscrew swamp. free midnight fireworks at tampa riverwalk, st. pete pier, clearwater, or sarasota&#x27;s pineapple drop. 74°f warm 3h nonstop (4 airports) swim with wild manatees in crystal river&#x27;s 72°f kings bay springs at peak winter season + walk three sisters springs boardwalk (closed dec 25) stroll, trolley, or sail beneath 3+ million white lights at st. augustine&#x27;s nights of lights (nov 21, 2026 – jan 18, 2027) ring in 2027 with massive midnight waterfront fireworks in tampa (riverwalk/armature works/yacht starship), st. pete pier, or sarasota&#x27;s pineapple drop experience the newly returned enchant christmas light maze at tropicana field (ends dec 27) + busch gardens christmas town or selby/naples botanical garden holiday lights explore rebuilt southwest florida wilderness: the brand-new everglades marjory stoneman douglas visitor center, corkscrew swamp sanctuary (open dec 25!), and recovered sanibel island / ding darling nwr (sat–thu)">
       <td>
-        <button type="button" class="like-btn like-btn-compact" data-rank="4" data-style="compact" aria-pressed="false" aria-label="Like Florida Gulf Coast &amp; St. Augustine">
-          <span class="heart-icon" aria-hidden="true">♡</span>
-        </button>
+        <div class="vote-group">
+          <button type="button" class="like-btn like-btn-compact" data-rank="4" data-style="compact" aria-pressed="false" aria-label="Like Florida Gulf Coast &amp; St. Augustine">
+            <span class="heart-icon" aria-hidden="true">♡</span>
+          </button>
+          <button type="button" class="dislike-btn dislike-btn-compact" data-rank="4" data-name="Florida Gulf Coast &amp; St. Augustine" data-style="compact" aria-pressed="false" aria-label="Dislike and hide Florida Gulf Coast &amp; St. Augustine">
+            <span aria-hidden="true">👎</span>
+          </button>
+        </div>
       </td>
       <td><a href="destinations/florida-gulf-coast-other-florida-tampa-st-pete-sarasota-napl.html"><strong>Florida Gulf Coast &amp; St. Augustine</strong></a> <span class="stat-pill hidden js-partner-badge"></span></td>
       <td><span class="score-badge">8.5</span></td>
@@ -1652,9 +1853,14 @@
       data-rank="5"
       data-search="multi-stop &amp; road trip combos 5 ready-made 10-day us loops road trip ideas from nyc &amp; us multi-stop combos (10–11 days) pair a serene christmas (utah parks, new england inns, keys, or hawaii) with a blockbuster nye city finale. 5 curated loops: vegas+zion/bryce, zero-flight new england, socal+palm springs, miami+keys, oahu+big island. every route finishes in a major midnight fireworks city (vegas, boston, la, miami, or waikiki). 35°f–80°f drive or nonstop las vegas + southern utah parks (zion &amp; bryce) loop: pair snow-dusted red rocks &amp; bellagio christmas with &#x27;america&#x27;s party 2027&#x27; 9-rooftop nye fireworks, backstreet boys at sphere &amp; las vegas bowl. zero-flight nyc new england winter road trip: beat last-minute holiday airfares by driving to mohonk mountain house, newport mansions sparkling lights (through dec 27), stowe vt &amp; first night boston nye fireworks. socal + palm springs + joshua tree + rose parade combo: combine disneyland/universal holiday overlays, desert hot springs geothermal spas, marina del rey nye fireworks &amp; dolly parton leading the jan 1 pasadena rose parade. miami + everglades + florida keys overseas highway drive: escape to 78°f sunshine, coral reef snorkeling, christmas day hemingway house &amp; everglades, and either miami bayfront park fireworks or key west&#x27;s red shoe/conch shell drops. hawaii two-island (oahu + big island) nature spectacle: catch humpback whale season, waikiki midnight offshore nye fireworks, and a rare usgs-projected kilauea episode 59 lava eruption window (dec 26–jan 5).">
       <td>
-        <button type="button" class="like-btn like-btn-compact" data-rank="5" data-style="compact" aria-pressed="false" aria-label="Like Multi-Stop &amp; Road Trip Combos">
-          <span class="heart-icon" aria-hidden="true">♡</span>
-        </button>
+        <div class="vote-group">
+          <button type="button" class="like-btn like-btn-compact" data-rank="5" data-style="compact" aria-pressed="false" aria-label="Like Multi-Stop &amp; Road Trip Combos">
+            <span class="heart-icon" aria-hidden="true">♡</span>
+          </button>
+          <button type="button" class="dislike-btn dislike-btn-compact" data-rank="5" data-name="Multi-Stop &amp; Road Trip Combos" data-style="compact" aria-pressed="false" aria-label="Dislike and hide Multi-Stop &amp; Road Trip Combos">
+            <span aria-hidden="true">👎</span>
+          </button>
+        </div>
       </td>
       <td><a href="destinations/road-trip-ideas-from-nyc-multi-stop-combos-e-g-vegas-utah-pa.html"><strong>Multi-Stop &amp; Road Trip Combos</strong></a> <span class="stat-pill hidden js-partner-badge"></span></td>
       <td><span class="score-badge">8.5</span></td>
@@ -1674,9 +1880,14 @@
       data-rank="6"
       data-search="oahu, hawaii waikiki · honolulu · north shore oahu, hawaii (honolulu, waikiki, north shore) warm beaches, giant north shore winter surf, humpback whales, nonstop nyc flights, and big waikiki midnight fireworks. hawaii bowl (dec 24), honolulu city lights (open dec 25), resort feasts &amp; bonus dec 25 hilton fireworks. free midnight fireworks off waikiki beach, rooftop parties, or dinner cruise + jan 1 hilton fireworks. 80°f tropical 11h nonstop waikiki beach midnight nye fireworks (dec 31/jan 1) paired with star of honolulu fireworks cruise or sky waikiki / ʻalohilani rooftop-poolside party — plus bonus friday-night hilton fireworks on dec 25 &amp; jan 1 (7:45 pm) north shore winter big-wave spectating (banzai pipeline, waimea bay, sunset beach — inside the 2026–27 eddie aikau holding window) + haleʻiwa &amp; waimea valley waterfall day trip humpback whale watching (early-morning makapuʻu lighthouse trail + kewalo basin boat tour) and south shore turtle canyon catamaran snorkel / hanauma bay 42nd annual honolulu city lights (open through dec 30 incl. christmas day) + 2026 sheraton hawaii bowl (dec 24) + cirque du soleil ʻauana &amp; blue note hawaii holiday shows pearl harbor national memorial (uss arizona &amp; battleship missouri) + east/windward scenic loop (h-3, pali lookout, byodo-in temple, lanikai pillbox) + honolulu&#x27;s top dining (merriman&#x27;s, senia, fête, 100 sails, the pig &amp; the lady)">
       <td>
-        <button type="button" class="like-btn like-btn-compact" data-rank="6" data-style="compact" aria-pressed="false" aria-label="Like Oahu, Hawaii">
-          <span class="heart-icon" aria-hidden="true">♡</span>
-        </button>
+        <div class="vote-group">
+          <button type="button" class="like-btn like-btn-compact" data-rank="6" data-style="compact" aria-pressed="false" aria-label="Like Oahu, Hawaii">
+            <span class="heart-icon" aria-hidden="true">♡</span>
+          </button>
+          <button type="button" class="dislike-btn dislike-btn-compact" data-rank="6" data-name="Oahu, Hawaii" data-style="compact" aria-pressed="false" aria-label="Dislike and hide Oahu, Hawaii">
+            <span aria-hidden="true">👎</span>
+          </button>
+        </div>
       </td>
       <td><a href="destinations/oahu-hawaii-honolulu-waikiki-north-shore.html"><strong>Oahu, Hawaii</strong></a> <span class="stat-pill hidden js-partner-badge"></span></td>
       <td><span class="score-badge">8.5</span></td>
@@ -1696,9 +1907,14 @@
       data-rank="7"
       data-search="southern california san diego · palm springs · joshua tree · los angeles southern california: los angeles, san diego, palm springs / joshua tree sunny beaches, desert hot springs, san diego christmas eve dining, la midnight fireworks, and the jan 1 rose parade. san diego oceanfront dining, skating by the sea, and san diego zoo jungle bells (open dec 25). queen mary harbor fireworks or marina del rey (not san diego), followed by jan 1 pasadena rose parade. 66°f sunny 6h nonstop 138th rose parade (jan 1, 8 am) &amp; floatfest showcase in pasadena — iconic new year&#x27;s day spectacle with up-close floral float viewing. big midnight nye fireworks in greater la/long beach (queen mary masquerade 15-min harbor show, marina del rey 11:59 pm south jetty, or universal studios eve until 2 am). christmas in san diego: oceanfront dining at the marine room or hotel del coronado, beachfront skating by the sea + lightshow, and san diego zoo jungle bells (open christmas day!). palm springs &amp; joshua tree desert escape: palm springs aerial tramway (8,516 ft snow), sacred mineral waters at the spa at séc-he, indian canyons, and weekend hiking + stargazing in joshua tree np. 2026 la culture, holidays &amp; thrills: brand-new lacma david geffen galleries (opened apr 2026), descanso gardens enchanted forest of light, hollywood pantages (the lion king), lakers christmas day nba, and disneyland/universal holiday overlays.">
       <td>
-        <button type="button" class="like-btn like-btn-compact" data-rank="7" data-style="compact" aria-pressed="false" aria-label="Like Southern California">
-          <span class="heart-icon" aria-hidden="true">♡</span>
-        </button>
+        <div class="vote-group">
+          <button type="button" class="like-btn like-btn-compact" data-rank="7" data-style="compact" aria-pressed="false" aria-label="Like Southern California">
+            <span class="heart-icon" aria-hidden="true">♡</span>
+          </button>
+          <button type="button" class="dislike-btn dislike-btn-compact" data-rank="7" data-name="Southern California" data-style="compact" aria-pressed="false" aria-label="Dislike and hide Southern California">
+            <span aria-hidden="true">👎</span>
+          </button>
+        </div>
       </td>
       <td><a href="destinations/southern-california-los-angeles-san-diego-palm-springs-joshu.html"><strong>Southern California</strong></a> <span class="stat-pill hidden js-partner-badge"></span></td>
       <td><span class="score-badge">8.5</span></td>
@@ -1718,9 +1934,14 @@
       data-rank="8"
       data-search="new orleans french quarter · city park · river road new orleans, louisiana christmas eve levee bonfires, 53 réveillon feasts, live jazz, riverfront nye fireworks — and no jan 1 sugar bowl hotel crunch. dec 24 bonfires on the levee, st. louis cathedral midnight mass, and celebration in the oaks open dec 25. free woldenberg park party &amp; midnight mississippi river fireworks + the meters at orpheum &amp; frenchmen st jazz. 63°f mild 3.5h nonstop christmas eve bonfires on the levee in st. james parish (thu dec 24 at 7 pm, featuring 2026&#x27;s america 250 wooden u.s. capitol replica) — a fiery cajun/creole tradition found nowhere else in america. holiday creole &amp; michelin dining: multi-course réveillon dinners at 53 restaurants (commander&#x27;s palace, antoine&#x27;s, tujague&#x27;s, brennan&#x27;s) plus new orleans&#x27; newly expanded oct 2026 michelin guide (two-star emeril&#x27;s, one-star dakar nola, saint-germain, zasu). celebration in the oaks at city park — millions of lights draped over ancient live oaks (driving + walking tours), confirmed open on christmas day evening (dec 25, 5–10 pm) and value night jan 1. new year&#x27;s eve riverfront fireworks &amp; stacked live music: free new orleans eve party at woldenberg park + midnight mississippi river fireworks (or fireworks riverboat gala), paired with the meters at orpheum, jon cleary &amp; the rumble at tipitina&#x27;s, preservation hall, and frenchmen street clubs. world-class culture &amp; newly reopened landmarks: the national wwii museum (open jan 1), newly reopened lafayette cemetery no. 1 (reopened oct 1, 2026 via prc tours), mardi gras world gearing up for carnival, and a great river road day trip to whitney plantation (dec 26–30).">
       <td>
-        <button type="button" class="like-btn like-btn-compact" data-rank="8" data-style="compact" aria-pressed="false" aria-label="Like New Orleans">
-          <span class="heart-icon" aria-hidden="true">♡</span>
-        </button>
+        <div class="vote-group">
+          <button type="button" class="like-btn like-btn-compact" data-rank="8" data-style="compact" aria-pressed="false" aria-label="Like New Orleans">
+            <span class="heart-icon" aria-hidden="true">♡</span>
+          </button>
+          <button type="button" class="dislike-btn dislike-btn-compact" data-rank="8" data-name="New Orleans" data-style="compact" aria-pressed="false" aria-label="Dislike and hide New Orleans">
+            <span aria-hidden="true">👎</span>
+          </button>
+        </div>
       </td>
       <td><a href="destinations/new-orleans-louisiana.html"><strong>New Orleans</strong></a> <span class="stat-pill hidden js-partner-badge"></span></td>
       <td><span class="score-badge">8</span></td>
@@ -1740,9 +1961,14 @@
       data-rank="9"
       data-search="new york city staycation manhattan · brooklyn · hudson valley day trips new york city holiday staycation (for nyc-area couple) zero flight hassle during the plaza&#x27;s final holiday season before a 4-year closure, plus broadway, spas, and harbor fireworks. revived saks light show, rockettes, knicks vs. spurs (dec 25), and farewell visit to the plaza. times square ball drop, free central/prospect park midnight fireworks, harbor cruises, or phish at msg. 42°f crisp 0 min (local) fifth ave holiday pageantry + farewell visit to the plaza (rockefeller tree lit 24 hrs dec 25, revived 2026 saks light show, macy&#x27;s 100th-anniversary windows, and the plaza&#x27;s final holiday season before closing jan 2027 for 4+ years) new year&#x27;s eve fireworks &amp; countdowns (free central park or prospect park midnight fireworks, luxury ny harbor fireworks cruises on bateaux/classic harbor line, sky-high 21+ parties at edge/summit/esb, or the times square ball drop) world-class holiday shows &amp; live music (radio city christmas spectacular, nycb nutcracker, broadway holiday week, phish&#x27;s landmark &quot;100 at the garden&quot; msg nye run, knicks christmas day vs. spurs, and village jazz/comedy) winter spa &amp; illuminated botanical escapes (qc ny spa heated harbor infinity pools on governors island, sojo spa club or aire ancient baths, plus nybg holiday train show, bbg lightscape, bronx zoo holiday lights, and dyker heights) active winter day trips &amp; nyc traditions (final sunday dec 27 run of the 1930s mta holiday nostalgia train, jan 1 coney island polar bear plunge, bull hill/mt. beacon winter hikes, catskills hunter mtn snow tubing, and jan 3 cresli long island winter seal walk)">
       <td>
-        <button type="button" class="like-btn like-btn-compact" data-rank="9" data-style="compact" aria-pressed="false" aria-label="Like New York City Staycation">
-          <span class="heart-icon" aria-hidden="true">♡</span>
-        </button>
+        <div class="vote-group">
+          <button type="button" class="like-btn like-btn-compact" data-rank="9" data-style="compact" aria-pressed="false" aria-label="Like New York City Staycation">
+            <span class="heart-icon" aria-hidden="true">♡</span>
+          </button>
+          <button type="button" class="dislike-btn dislike-btn-compact" data-rank="9" data-name="New York City Staycation" data-style="compact" aria-pressed="false" aria-label="Dislike and hide New York City Staycation">
+            <span aria-hidden="true">👎</span>
+          </button>
+        </div>
       </td>
       <td><a href="destinations/new-york-city-holiday-staycation-for-nyc-area-couple.html"><strong>New York City Staycation</strong></a> <span class="stat-pill hidden js-partner-badge"></span></td>
       <td><span class="score-badge">8</span></td>
@@ -1762,9 +1988,14 @@
       data-rank="10"
       data-search="arizona: scottsdale, sedona &amp; grand canyon sonoran desert · red rocks · snowy south rim · tucson arizona: phoenix/scottsdale, sedona, grand canyon, tucson warm desert spa resorts and fiesta bowl paired with snowy grand canyon vistas, sedona hikes, and quirky midnight drops. dbg luminarias (thru dec 24), plus christmas at the princess, zoolights &amp; desert museum open dec 25. scottsdale runs a drone show; head to flagstaff&#x27;s pinecone drop or tucson&#x27;s giant taco drop for midnight fireworks. 66°f (rim 43°f) 5.5h nonstop snow-dusted grand canyon south rim &amp; winter-only private-car drive along hermit road (paired with snowy skiing at arizona snowbowl or stargazing at lowell observatory) red-rock hiking in sedona (cathedral rock via free daily holiday shuttle, devil&#x27;s bridge, pink jeep broken arrow &amp; dark-sky stargazing) iconic arizona nye midnight countdown + fireworks: flagstaff&#x27;s great pinecone drop, tucson&#x27;s giant taco drop (+ hotel congress time traveler&#x27;s nye), or prescott&#x27;s whiskey row boot drop festive desert holiday magic &amp; luxury resorts: christmas at the princess (open dec 25), las noches de las luminarias, phoenix zoolights (open dec 25), and world-class spas (scottsdale, mii amo, miraval) saguaro national park, arizona-sonora desert museum (open dec 25), unesco tucson food scene, and marquee holiday sports (vrbo fiesta bowl dec 30, suns vs. ny knicks nye, cactus bowl dec 26, arizona bowl jan 2)">
       <td>
-        <button type="button" class="like-btn like-btn-compact" data-rank="10" data-style="compact" aria-pressed="false" aria-label="Like Arizona: Scottsdale, Sedona &amp; Grand Canyon">
-          <span class="heart-icon" aria-hidden="true">♡</span>
-        </button>
+        <div class="vote-group">
+          <button type="button" class="like-btn like-btn-compact" data-rank="10" data-style="compact" aria-pressed="false" aria-label="Like Arizona: Scottsdale, Sedona &amp; Grand Canyon">
+            <span class="heart-icon" aria-hidden="true">♡</span>
+          </button>
+          <button type="button" class="dislike-btn dislike-btn-compact" data-rank="10" data-name="Arizona: Scottsdale, Sedona &amp; Grand Canyon" data-style="compact" aria-pressed="false" aria-label="Dislike and hide Arizona: Scottsdale, Sedona &amp; Grand Canyon">
+            <span aria-hidden="true">👎</span>
+          </button>
+        </div>
       </td>
       <td><a href="destinations/arizona-phoenix-scottsdale-sedona-grand-canyon-tucson.html"><strong>Arizona: Scottsdale, Sedona &amp; Grand Canyon</strong></a> <span class="stat-pill hidden js-partner-badge"></span></td>
       <td><span class="score-badge">8</span></td>
@@ -1784,9 +2015,14 @@
       data-rank="11"
       data-search="charleston, savannah &amp; asheville biltmore estate · blue ridge · lowcountry coast charleston sc + savannah ga + hilton head / asheville nc (biltmore christmas) biltmore candlelight christmas and mountain hot springs paired with 60°f southern charm and open-container savannah nye. biltmore candlelight evenings (open dec 25 from 4 pm; not dec 24) &amp; charleston festival of lights. free midnight fireworks over savannah&#x27;s river street (open container!) + tybee island fireworks &amp; polar plunge. 61°f (avl 48°f) 2–2.5h nonstop biltmore estate candlelight christmas evenings + omni grove park inn national gingerbread house competition &amp; nc arboretum winter lights (asheville, nc) savannah waterfront free midnight nye fireworks &amp; open-container river street celebration + savannah christmas market at plant riverside district (savannah, ga) charleston historic district holiday magic — holiday festival of lights (open christmas day), fort sumter, middleton place blooming camellias &amp; lowcountry fine dining (charleston, sc) blue ridge parkway (fully reopened post-helene) + congaree national park old-growth cypress boardwalk + hot springs resort / shoji spa mountain mineral soaking (nc/sc) hilton head &amp; coastal wildlife — pinckney island nwr winter birding, outside hilton head winter dolphin cruise, harbour town lights &amp; tybee island jan 1 polar plunge (sc/ga)">
       <td>
-        <button type="button" class="like-btn like-btn-compact" data-rank="11" data-style="compact" aria-pressed="false" aria-label="Like Charleston, Savannah &amp; Asheville">
-          <span class="heart-icon" aria-hidden="true">♡</span>
-        </button>
+        <div class="vote-group">
+          <button type="button" class="like-btn like-btn-compact" data-rank="11" data-style="compact" aria-pressed="false" aria-label="Like Charleston, Savannah &amp; Asheville">
+            <span class="heart-icon" aria-hidden="true">♡</span>
+          </button>
+          <button type="button" class="dislike-btn dislike-btn-compact" data-rank="11" data-name="Charleston, Savannah &amp; Asheville" data-style="compact" aria-pressed="false" aria-label="Dislike and hide Charleston, Savannah &amp; Asheville">
+            <span aria-hidden="true">👎</span>
+          </button>
+        </div>
       </td>
       <td><a href="destinations/charleston-sc-savannah-ga-hilton-head-asheville-nc-biltmore-.html"><strong>Charleston, Savannah &amp; Asheville</strong></a> <span class="stat-pill hidden js-partner-badge"></span></td>
       <td><span class="score-badge">8</span></td>
@@ -1806,9 +2042,14 @@
       data-rank="12"
       data-search="nashville &amp; great smoky mountains music city · dollywood · gatlinburg cabins nashville + gatlinburg / pigeon forge / great smoky mountains live christmas night grand ole opry, opryland ice!, cozy smokies cabins, dollywood&#x27;s 6m lights, and a huge free nye concert. opryland christmas &amp; rare live dec 25 grand ole opry in nashville (dollywood closed dec 24–25; go dec 26+). free nashville big bash concert + music note drop fireworks, or gatlinburg space needle ball drop. 49°f chilly 2.5h nonstop jack daniel&#x27;s new year&#x27;s eve live: nashville&#x27;s big bash (free dec 31 concert w/ little big town, hardy, red clay strays + music note drop &amp; fireworks) or old crow medicine show at the ryman gaylord opryland &#x27;a country christmas&#x27; &amp; home alone ice! paired with the live christmas night grand ole opry show (dec 25, 7 pm) dollywood&#x27;s smoky mountain christmas (6m+ lights &amp; coasters; open dec 26–jan 3, 9 am–10 pm) + anakeesta &amp; gatlinburg skypark lights over gatlinburg great smoky mountains winter adventures: cades cove wildlife loop, alum cave bluffs / rainbow falls frozen waterfall hikes (with microspikes), and foothills parkway scenic drive nashville culinary, music &amp; holiday culture: cheekwood holiday lights (open dec 24), yolan / hermitage hotel holiday dining, country music hall of fame, lower broadway honky-tonks, and a hot springs nc mineral tub or four seasons spa day">
       <td>
-        <button type="button" class="like-btn like-btn-compact" data-rank="12" data-style="compact" aria-pressed="false" aria-label="Like Nashville &amp; Great Smoky Mountains">
-          <span class="heart-icon" aria-hidden="true">♡</span>
-        </button>
+        <div class="vote-group">
+          <button type="button" class="like-btn like-btn-compact" data-rank="12" data-style="compact" aria-pressed="false" aria-label="Like Nashville &amp; Great Smoky Mountains">
+            <span class="heart-icon" aria-hidden="true">♡</span>
+          </button>
+          <button type="button" class="dislike-btn dislike-btn-compact" data-rank="12" data-name="Nashville &amp; Great Smoky Mountains" data-style="compact" aria-pressed="false" aria-label="Dislike and hide Nashville &amp; Great Smoky Mountains">
+            <span aria-hidden="true">👎</span>
+          </button>
+        </div>
       </td>
       <td><a href="destinations/nashville-gatlinburg-pigeon-forge-great-smoky-mountains.html"><strong>Nashville &amp; Great Smoky Mountains</strong></a> <span class="stat-pill hidden js-partner-badge"></span></td>
       <td><span class="score-badge">8</span></td>
@@ -1828,9 +2069,14 @@
       data-rank="13"
       data-search="new england winter &amp; boston stowe · woodstock · white mountains · coastal maine · boston new england winter: vermont (stowe, woodstock), white mountains nh, boston, maine coast zero-flight snow-globe road trip through cozy vermont &amp; nh inns, cog railway, and first night boston double fireworks. classic feasts at omni mount washington, woodstock inn, or trapp family lodge + celtics dec 25 game. free first night boston (7 pm common + midnight inner harbor fireworks) or heated nye harbor cruise. 32°f–40°f snowy drive 3.5–5.5h first night boston (dec 31): free 6 pm copley procession, 7 pm boston common fireworks, and midnight inner harbor fireworks (or a heated nye harbor cruise). storybook vermont &amp; white mountains winter: skiing/sleigh rides at stowe &amp; trapp family lodge, woodstock inn &amp; billings farm, plus omni mount washington resort &amp; blitzen&#x27;s bar. winter mountain rail &amp; alpine rides: mount washington cog railway to waumbek station, mount washington auto road snowcoach, and conway scenic railroad&#x27;s winter mountaineer (dec 26–30). coastal maine lights, food &amp; nordic spas: gardens aglow (boothbay, thru jan 2), l.l.bean northern lights (freeport), cliff house / unwind nordic spa, portland head light, and old port oysters. boston holiday classics: snowport market (thru dec 27), boston ballet nutcracker (thru dec 31), holiday pops (thru dec 28), beacon hill &amp; comm ave lights, and celtics christmas day game.">
       <td>
-        <button type="button" class="like-btn like-btn-compact" data-rank="13" data-style="compact" aria-pressed="false" aria-label="Like New England Winter &amp; Boston">
-          <span class="heart-icon" aria-hidden="true">♡</span>
-        </button>
+        <div class="vote-group">
+          <button type="button" class="like-btn like-btn-compact" data-rank="13" data-style="compact" aria-pressed="false" aria-label="Like New England Winter &amp; Boston">
+            <span class="heart-icon" aria-hidden="true">♡</span>
+          </button>
+          <button type="button" class="dislike-btn dislike-btn-compact" data-rank="13" data-name="New England Winter &amp; Boston" data-style="compact" aria-pressed="false" aria-label="Dislike and hide New England Winter &amp; Boston">
+            <span aria-hidden="true">👎</span>
+          </button>
+        </div>
       </td>
       <td><a href="destinations/new-england-winter-vermont-stowe-woodstock-white-mountains-n.html"><strong>New England Winter &amp; Boston</strong></a> <span class="stat-pill hidden js-partner-badge"></span></td>
       <td><span class="score-badge">8</span></td>
@@ -1850,9 +2096,14 @@
       data-rank="14"
       data-search="chicago downtown · navy pier · museums · starved rock chicago, illinois soft dec 23–27 hotel rates, german christkindlmarkets, bears–packers christmas day nfl, and televised navy pier nye. daley plaza christkindlmarket (closes dec 24 4 pm), bears vs. packers dec 25, and free tropical conservatories. abc&#x27;s rockin&#x27; eve central time hub with free navy pier drone + fireworks and chicago river bridge fireworks. 34°f wintry 2.5h nonstop christkindlmarket (daley plaza through dec 24 4 pm; wrigleyville through dec 31) paired with lincoln park zoolights, morton arboretum illumination, or botanic garden lightscape new year&#x27;s eve 2026–27 at navy pier &amp; the chicago river (dick clark&#x27;s rockin&#x27; eve central time hub, free drone show + dual midnight fireworks, or an odyssey heated fireworks dinner cruise / green mill jazz nye bash) christmas day chicago bears vs. green bay packers at soldier field (dec 25, 12 pm cst) or free tropical warmth in garfield/lincoln park conservatories + willis tower skydeck + festive hotel dinner brand-new 2026 obama presidential center paired with world-class museums (art institute, griffin msi christmas around the world, field museum, shedd) and joffrey ballet&#x27;s the nutcracker (through dec 27) winter nature day trip to starved rock state park (peak bald eagles &amp; frozen canyon waterfalls) or indiana dunes national park (snowy lake michigan dunes)">
       <td>
-        <button type="button" class="like-btn like-btn-compact" data-rank="14" data-style="compact" aria-pressed="false" aria-label="Like Chicago">
-          <span class="heart-icon" aria-hidden="true">♡</span>
-        </button>
+        <div class="vote-group">
+          <button type="button" class="like-btn like-btn-compact" data-rank="14" data-style="compact" aria-pressed="false" aria-label="Like Chicago">
+            <span class="heart-icon" aria-hidden="true">♡</span>
+          </button>
+          <button type="button" class="dislike-btn dislike-btn-compact" data-rank="14" data-name="Chicago" data-style="compact" aria-pressed="false" aria-label="Dislike and hide Chicago">
+            <span aria-hidden="true">👎</span>
+          </button>
+        </div>
       </td>
       <td><a href="destinations/chicago-illinois.html"><strong>Chicago</strong></a> <span class="stat-pill hidden js-partner-badge"></span></td>
       <td><span class="score-badge score-mid">7.5</span></td>
@@ -1872,9 +2123,14 @@
       data-rank="15"
       data-search="alaska: northern lights &amp; glaciers girdwood (alyeska) · anchorage · fairbanks · chena alaska: fairbanks / chena hot springs / anchorage / girdwood ski &amp; nordic spa on christmas day, hike a glacier, soak at sub-zero chena hot springs, and chase dark-sky aurora (dec 28+). alyeska lifts, aerial tram, seven glaciers dinner &amp; outdoor nordic spa all open dec 25; chena open 365 days. alyeska 9:30 pm torchlight fireworks or fairbanks 8 pm fireworks — leaving dark last quarter moon skies for midnight aurora. 23°f anc / -5°f fai 1-stop (10–14h) soaking in chena hot springs&#x27; steaming outdoor geothermal rock lake at sub-zero temperatures + touring the 25°f aurora ice museum (open 365 days/yr, incl. christmas) chasing northern lights under dark waning/last quarter moon skies (dec 28–jan 2) in fairbanks via aurora pointe, charlie dome snow-coach, or cleary summit skiing alyeska resort, unwinding at the 50,000 sq ft outdoor alyeska nordic spa, and riding the aerial tram to seven glaciers for holiday summit dining in girdwood experiencing alyeska&#x27;s new year&#x27;s eve torchlight parade &amp; fireworks + sitzmark concert (or anchorage&#x27;s chinook lot 8 pm fireworks from 49th state&#x27;s rooftop + captain cook midnight party) guided winter ice hike on matanuska glacier paired with fairbanks dog sledding and running reindeer ranch snowy birch forest walk">
       <td>
-        <button type="button" class="like-btn like-btn-compact" data-rank="15" data-style="compact" aria-pressed="false" aria-label="Like Alaska: Northern Lights &amp; Glaciers">
-          <span class="heart-icon" aria-hidden="true">♡</span>
-        </button>
+        <div class="vote-group">
+          <button type="button" class="like-btn like-btn-compact" data-rank="15" data-style="compact" aria-pressed="false" aria-label="Like Alaska: Northern Lights &amp; Glaciers">
+            <span class="heart-icon" aria-hidden="true">♡</span>
+          </button>
+          <button type="button" class="dislike-btn dislike-btn-compact" data-rank="15" data-name="Alaska: Northern Lights &amp; Glaciers" data-style="compact" aria-pressed="false" aria-label="Dislike and hide Alaska: Northern Lights &amp; Glaciers">
+            <span aria-hidden="true">👎</span>
+          </button>
+        </div>
       </td>
       <td><a href="destinations/alaska-fairbanks-chena-hot-springs-anchorage-girdwood.html"><strong>Alaska: Northern Lights &amp; Glaciers</strong></a> <span class="stat-pill hidden js-partner-badge"></span></td>
       <td><span class="score-badge score-mid">7.5</span></td>
@@ -1894,9 +2150,14 @@
       data-rank="16"
       data-search="big sky, bozeman &amp; yellowstone north big sky · lamar valley wolves · chico springs · sun valley big sky / whitefish montana + sun valley idaho + glacier np winter uncrowded northern rockies skiing, dawn wolf-watching in lamar valley, and snow-framed chico hot springs (focus on big sky/bzn). big sky dec 24 torchlight parade &amp; fireworks, luxury dining, and chico hot springs open 365 days. big sky 9 pm lone peak fireworks + bozeman concerts (or sun valley 9 pm dollar mtn fireworks &amp; midnight ball). 25°f snowy 5h nonstop (bzn) skiing big sky resort + riding the lone peak tram to the 11,166-ft kircliff glass observatory (and/or uncrowded whitefish mountain resort or sun valley&#x27;s bald mountain) yellowstone north entrance winter safari: walking steaming mammoth hot springs boardwalks, dawn wolf-watching in lamar valley, and a heated snowcoach tour to old faithful soaking in snow-framed geothermal mineral pools at chico hot springs (open 365 days), yellowstone hot springs, or stanley&#x27;s mountain village resort hot springs signature christmas eve &amp; nye mountain spectacles: big sky torchlight parade &amp; fireworks (dec 24 &amp; 31) + enchanted forest, or sun valley&#x27;s dec 24 ice show &amp; fireworks + dec 31 dollar mtn fireworks &amp; snow ball/midnight ball high-altitude winter magic &amp; culture: lone mountain ranch or trail creek sleigh-ride dinners, dog sledding, bozeman&#x27;s the elm / wmpac / argyros live concerts, and big sky&#x27;s free jan 2 two friends plaza concert">
       <td>
-        <button type="button" class="like-btn like-btn-compact" data-rank="16" data-style="compact" aria-pressed="false" aria-label="Like Big Sky, Bozeman &amp; Yellowstone North">
-          <span class="heart-icon" aria-hidden="true">♡</span>
-        </button>
+        <div class="vote-group">
+          <button type="button" class="like-btn like-btn-compact" data-rank="16" data-style="compact" aria-pressed="false" aria-label="Like Big Sky, Bozeman &amp; Yellowstone North">
+            <span class="heart-icon" aria-hidden="true">♡</span>
+          </button>
+          <button type="button" class="dislike-btn dislike-btn-compact" data-rank="16" data-name="Big Sky, Bozeman &amp; Yellowstone North" data-style="compact" aria-pressed="false" aria-label="Dislike and hide Big Sky, Bozeman &amp; Yellowstone North">
+            <span aria-hidden="true">👎</span>
+          </button>
+        </div>
       </td>
       <td><a href="destinations/big-sky-whitefish-montana-sun-valley-idaho-glacier-np-winter.html"><strong>Big Sky, Bozeman &amp; Yellowstone North</strong></a> <span class="stat-pill hidden js-partner-badge"></span></td>
       <td><span class="score-badge score-mid">7.5</span></td>
@@ -1916,9 +2177,14 @@
       data-rank="17"
       data-search="colorado ski towns &amp; denver denver · vail · aspen · breckenridge · steamboat · telluride colorado ski towns (aspen, vail, breckenridge, telluride, steamboat springs) + denver world-class skiing, steaming snow-framed hot springs, mountain torchlight parades, and denver&#x27;s midnight 16th st fireworks. denver christkindlmarket (final day dec 23!), broncos vs. bills dec 25, and strawberry park/glenwood springs open dec 25. early ski-town torchlight parades &amp; fireworks (5:30–9 pm) or denver&#x27;s free 9 pm &amp; midnight 16th st fireworks. 28°f–43°f snowy 4.5h nonstop (den) alpine nye torchlight parades &amp; fireworks (aspen/snowmass, vail, breckenridge, telluride, or steamboat) or denver&#x27;s free 9 pm &amp; midnight 16th street fireworks + union station / decadence nye steaming outdoor mineral hot springs in winter snow — strawberry park (steamboat, open dec 25), glenwood hot springs (open until 1 am on nye), and iron mountain hot springs (21+ riverside worldsprings) holiday-week skiing at vail, breckenridge, aspen snowmass, steamboat, or telluride paired with sleigh ride dinners (pine creek cookhouse / bearcat stables / two below zero) and alpine coasters denver&#x27;s festive cultural blitz — blossoms of light, zoo lights, christkindlmarket (final day dec 23!), colorado ballet nutcracker (thru dec 27), michelin-starred dining, and the broncos vs. bills christmas day nfl game (dec 25) winter rockies wilderness &amp; scenic rides — rocky mountain national park snowshoeing &amp; elk viewing (no timed entry in winter), georgetown loop holiday/new year&#x27;s train + bighorn sheep, and telluride&#x27;s free gondola + ouray ice park">
       <td>
-        <button type="button" class="like-btn like-btn-compact" data-rank="17" data-style="compact" aria-pressed="false" aria-label="Like Colorado Ski Towns &amp; Denver">
-          <span class="heart-icon" aria-hidden="true">♡</span>
-        </button>
+        <div class="vote-group">
+          <button type="button" class="like-btn like-btn-compact" data-rank="17" data-style="compact" aria-pressed="false" aria-label="Like Colorado Ski Towns &amp; Denver">
+            <span class="heart-icon" aria-hidden="true">♡</span>
+          </button>
+          <button type="button" class="dislike-btn dislike-btn-compact" data-rank="17" data-name="Colorado Ski Towns &amp; Denver" data-style="compact" aria-pressed="false" aria-label="Dislike and hide Colorado Ski Towns &amp; Denver">
+            <span aria-hidden="true">👎</span>
+          </button>
+        </div>
       </td>
       <td><a href="destinations/colorado-ski-towns-aspen-vail-breckenridge-telluride-steambo.html"><strong>Colorado Ski Towns &amp; Denver</strong></a> <span class="stat-pill hidden js-partner-badge"></span></td>
       <td><span class="score-badge score-mid">7.5</span></td>
@@ -1938,9 +2204,14 @@
       data-rank="18"
       data-search="jackson hole &amp; winter yellowstone teton village · snowcoach to old faithful · elk refuge jackson hole, wyoming + yellowstone winter (snowcoach / old faithful snow lodge) + grand teton cinematic winter wonderland with snowcoach geyser tours, elk sleigh rides, and dual mountain fireworks — severe last-minute scarcity. santa on the aerial tram, skiing with santa dec 25, and wort hotel / four seasons holiday feasts. catch both jhmr (6 pm) and snow king (7:30 pm) torchlight parades &amp; fireworks, then million dollar cowboy bar. 25°f deep winter 5.5h nonstop (ewr/jfk) guided yellowstone south entrance snowcoach expedition to steaming old faithful &amp; upper geyser basin (greater yellowstone tours / scenic safaris) dual new year&#x27;s eve torchlight parades &amp; fireworks (jhmr teton village ~6:00 pm + snow king mountain downtown 7:30 pm) followed by million dollar cowboy bar or mangy moose world-class skiing at jackson hole mountain resort (plus big red aerial tram &amp; corbet&#x27;s cabin summit waffles) or uncrowded powder at grand targhee national elk refuge horse-drawn sleigh ride among thousands of wintering elk + guided grand teton winter wildlife safari (or open-jaw lamar valley wolf watching) geothermal winter soaking at astoria hot springs or granite hot springs (reached via dog sled or snowmobile through granite creek canyon)">
       <td>
-        <button type="button" class="like-btn like-btn-compact" data-rank="18" data-style="compact" aria-pressed="false" aria-label="Like Jackson Hole &amp; Winter Yellowstone">
-          <span class="heart-icon" aria-hidden="true">♡</span>
-        </button>
+        <div class="vote-group">
+          <button type="button" class="like-btn like-btn-compact" data-rank="18" data-style="compact" aria-pressed="false" aria-label="Like Jackson Hole &amp; Winter Yellowstone">
+            <span class="heart-icon" aria-hidden="true">♡</span>
+          </button>
+          <button type="button" class="dislike-btn dislike-btn-compact" data-rank="18" data-name="Jackson Hole &amp; Winter Yellowstone" data-style="compact" aria-pressed="false" aria-label="Dislike and hide Jackson Hole &amp; Winter Yellowstone">
+            <span aria-hidden="true">👎</span>
+          </button>
+        </div>
       </td>
       <td><a href="destinations/jackson-hole-wyoming-yellowstone-winter-snowcoach-old-faithf.html"><strong>Jackson Hole &amp; Winter Yellowstone</strong></a> <span class="stat-pill hidden js-partner-badge"></span></td>
       <td><span class="score-badge score-mid">7.5</span></td>
@@ -1960,9 +2231,14 @@
       data-rank="19"
       data-search="lake tahoe &amp; mammoth lakes south/north tahoe · stateline casinos · eastern sierra lake tahoe + mammoth lakes, california/nevada white christmas snow forecast, massive heavenly gondola ball drop &amp; casino nightlife, plus eastern sierra hot springs. snow forecast dec 24–25; lakeside holiday feasts (jimmy&#x27;s, hell&#x27;s kitchen, mammoth lakefront) &amp; village tree lightings. free heavenly nye concert &amp; 9 pm gondola ball drop + fireworks, followed by stateline casino midnight parties. 40°f snowy 6h nonstop (jfk–rno) heavenly holidays nye celebration &amp; 9 pm gondola ball drop + stateline casino nightlife (free taylor hicks concert, fireworks, plus golden nugget midnight patio party &amp; newly transformed caesars republic lake tahoe) skiing/snowboarding across mammoth mountain (20+ lifts, 36&quot;+ base), heavenly, palisades tahoe, and newly reopened homewood mountain resort (debuted new 8-passenger gondola dec 11, 2026)—plus non-skier rides on mammoth&#x27;s 11,053-ft panorama gondola and woolly&#x27;s 5,455-ft mountain coaster white christmas eve/day fine dining &amp; alpine village charm (jimmy&#x27;s at the landing, hell&#x27;s kitchen at caesars republic, everline/ritz-carlton, mammoth&#x27;s 1924 lakefront restaurant, plus northstar winter wonders &amp; heavenly village tree lighting) eastern sierra winter hot springs &amp; scenic us-395 road trip (reliable paved-access keough&#x27;s hot springs, snowy backcountry wild willy&#x27;s &amp; travertine, grover hot springs fri–mon, mono lake south tufa, convict lake, and alabama hills) signature sierra winter wildlife &amp; outdoor experiences (hand-feeding chickadees while snowshoeing chickadee ridge, winter bald eagle viewing near emerald bay/taylor creek, sand harbor sleigh rides, and m.s. dixie ii paddlewheeler nye cruise)">
       <td>
-        <button type="button" class="like-btn like-btn-compact" data-rank="19" data-style="compact" aria-pressed="false" aria-label="Like Lake Tahoe &amp; Mammoth Lakes">
-          <span class="heart-icon" aria-hidden="true">♡</span>
-        </button>
+        <div class="vote-group">
+          <button type="button" class="like-btn like-btn-compact" data-rank="19" data-style="compact" aria-pressed="false" aria-label="Like Lake Tahoe &amp; Mammoth Lakes">
+            <span class="heart-icon" aria-hidden="true">♡</span>
+          </button>
+          <button type="button" class="dislike-btn dislike-btn-compact" data-rank="19" data-name="Lake Tahoe &amp; Mammoth Lakes" data-style="compact" aria-pressed="false" aria-label="Dislike and hide Lake Tahoe &amp; Mammoth Lakes">
+            <span aria-hidden="true">👎</span>
+          </button>
+        </div>
       </td>
       <td><a href="destinations/lake-tahoe-mammoth-lakes-california-nevada.html"><strong>Lake Tahoe &amp; Mammoth Lakes</strong></a> <span class="stat-pill hidden js-partner-badge"></span></td>
       <td><span class="score-badge score-mid">7.5</span></td>
@@ -1982,9 +2258,14 @@
       data-rank="20"
       data-search="maui, hawaii wailea · kāʻanapali · haleakalā · road to hāna maui, hawaii peak humpback whales, volcano sunrises, dual wailea fireworks &amp; drone nye shows, plus a jan 2 rock hall benefit concert. santa arriving by outrigger canoe (dec 24–25), oceanfront candlelight service, and wailea resort feasts. grand wailea midnight offshore fireworks or westin 300-drone show, plus jan 2 alice cooper/mick fleetwood concert. 83°f tropical 11.5h (limited ewr) / 1-stop humpback whale watching eco-sail (pacwhale/trilogy) + morning molokini crater &amp; turtle town snorkel combo haleakalā national park summit sunrise (48-hr permit drop) or sunset + dark-sky stargazing at 10,023 ft &amp; kīpahulu&#x27;s pīpīwai bamboo-forest waterfall hike road to hāna scenic rainforest drive with pre-booked waiʻānapanapa black sand beach entry &amp; upcountry farm/distillery tasting (ocean vodka / mauiwine) dual holiday highlights: santa outrigger canoe arrival + keawalaʻi oceanfront christmas eve candlelight service, and grand wailea midnight nye fireworks (or westin kāʻanapali 300-drone show) once-in-a-lifetime &#x27;friends of maui&#x27; rock &amp; roll hall of fame benefit concert at macc on sat jan 2, 2027 (alice cooper, sammy hagar, mick fleetwood, pat simmons, duff mckagan, lukas nelson)">
       <td>
-        <button type="button" class="like-btn like-btn-compact" data-rank="20" data-style="compact" aria-pressed="false" aria-label="Like Maui, Hawaii">
-          <span class="heart-icon" aria-hidden="true">♡</span>
-        </button>
+        <div class="vote-group">
+          <button type="button" class="like-btn like-btn-compact" data-rank="20" data-style="compact" aria-pressed="false" aria-label="Like Maui, Hawaii">
+            <span class="heart-icon" aria-hidden="true">♡</span>
+          </button>
+          <button type="button" class="dislike-btn dislike-btn-compact" data-rank="20" data-name="Maui, Hawaii" data-style="compact" aria-pressed="false" aria-label="Dislike and hide Maui, Hawaii">
+            <span aria-hidden="true">👎</span>
+          </button>
+        </div>
       </td>
       <td><a href="destinations/maui-hawaii.html"><strong>Maui, Hawaii</strong></a> <span class="stat-pill hidden js-partner-badge"></span></td>
       <td><span class="score-badge score-mid">7.5</span></td>
@@ -2004,9 +2285,14 @@
       data-rank="21"
       data-search="miami &amp; florida keys miami beach · everglades · overseas hwy · key west miami + florida keys (incl. key west &amp; dry tortugas) 77°f beaches, three dry-season national parks, cuban nochebuena feasts, and free miami bayfront concert &amp; fireworks. nochebuena dinners (café la trova / surf club), nutcracker, and fairchild nightgarden ice rink under palms. free countdown miami (afrojack/sean paul + bay fireworks); visit key west mid-week (dec 26–30) to dodge $850+ nye rates. 77°f beach 3.5h nonstop countdown miami at bayfront park (dec 31): free concert with afrojack, sean paul &amp; mario, big orange ascent, and massive midnight fireworks over biscayne bay (or the biltmore&#x27;s $275 nye fireworks soirée) scenic overseas highway (us-1) road trip to key west: seven mile bridge, bahia honda state park, tarpon feeding at robbie&#x27;s, the turtle hospital, mallory square sunset, and harbor walk of lights dry tortugas national park &amp; everglades/biscayne national parks in peak dry season (77°f, low bugs, manatees at flamingo, world-class coral snorkeling at fort jefferson &amp; looe key) miami christmas magic: nochebuena dinner (café la trova / michael&#x27;s genuine / surf club), miami city ballet&#x27;s the nutcracker (through dec 27), and nightgarden at fairchild&#x27;s new real-ice rink under the palms new year&#x27;s day hydrotherapy spa recovery (carillon wellness thermal igloo/circuit or the standard spa hammam) followed by prime-season joe&#x27;s stone crab">
       <td>
-        <button type="button" class="like-btn like-btn-compact" data-rank="21" data-style="compact" aria-pressed="false" aria-label="Like Miami &amp; Florida Keys">
-          <span class="heart-icon" aria-hidden="true">♡</span>
-        </button>
+        <div class="vote-group">
+          <button type="button" class="like-btn like-btn-compact" data-rank="21" data-style="compact" aria-pressed="false" aria-label="Like Miami &amp; Florida Keys">
+            <span class="heart-icon" aria-hidden="true">♡</span>
+          </button>
+          <button type="button" class="dislike-btn dislike-btn-compact" data-rank="21" data-name="Miami &amp; Florida Keys" data-style="compact" aria-pressed="false" aria-label="Dislike and hide Miami &amp; Florida Keys">
+            <span aria-hidden="true">👎</span>
+          </button>
+        </div>
       </td>
       <td><a href="destinations/miami-florida-keys-incl-key-west-dry-tortugas.html"><strong>Miami &amp; Florida Keys</strong></a> <span class="stat-pill hidden js-partner-badge"></span></td>
       <td><span class="score-badge score-mid">7.5</span></td>
@@ -2026,9 +2312,14 @@
       data-rank="22"
       data-search="orlando theme parks disney world · universal epic universe · space coast orlando, florida (walt disney world, universal orlando incl. epic universe, seaworld &amp; central florida) universal epic universe&#x27;s debut holiday season and disney&#x27;s two-night nye fireworks — watch for heavy christmas sellouts. epcot candlelight processional &amp; resort gingerbread hopping (magic kingdom 1-day tickets sold out dec 25 &amp; 31). double-dip: magic kingdom nye fireworks early on dec 30, then epcot or epic universe cosmos fountain on dec 31. 73°f (dec 25 ~60°f) 3h nonstop universal epic universe&#x27;s debut 2026 holiday season (snoggletog in isle of berk, super nintendo world decor, ministry of magic) &amp; first-ever cosmos fountain nye fireworks countdown walt disney world nye &#x27;double-dip&#x27;: magic kingdom &#x27;fantasy in the sky&#x27; fireworks a night early on wed dec 30 + epcot&#x27;s &#x27;cheers to the new year&#x27; world showcase party &amp; midnight fireworks on thu dec 31 (plus festival of the holidays &amp; jodi benson/simu liu/eva longoria candlelight processional through dec 30) space coast triple-header day trip (dec 26–30): merritt island black point wildlife drive + kennedy space center &#x27;holidays in space&#x27; 1,000-drone show (6:50 pm) + winter clear-kayak comb jelly bioluminescence tour in titusville orlando&#x27;s 2026 michelin &amp; luxury culinary/spa circuit: four seasons (capa/ravello/spa), waldorf astoria (bull &amp; bear), winter park &amp; baldwin park michelin stars (sorekara, camille, ômo by jônt, soseki) + disney deluxe resort gingerbread crawl peak winter florida wildlife &amp; cultural escapes: wintering manatees at blue spring state park or crystal river snorkel tours, winter park scenic boat tour &amp; tiffany glass at morse museum, plus live pop-tarts bowl (dec 29) / citrus bowl (jan 2) / orlando magic nba games">
       <td>
-        <button type="button" class="like-btn like-btn-compact" data-rank="22" data-style="compact" aria-pressed="false" aria-label="Like Orlando Theme Parks">
-          <span class="heart-icon" aria-hidden="true">♡</span>
-        </button>
+        <div class="vote-group">
+          <button type="button" class="like-btn like-btn-compact" data-rank="22" data-style="compact" aria-pressed="false" aria-label="Like Orlando Theme Parks">
+            <span class="heart-icon" aria-hidden="true">♡</span>
+          </button>
+          <button type="button" class="dislike-btn dislike-btn-compact" data-rank="22" data-name="Orlando Theme Parks" data-style="compact" aria-pressed="false" aria-label="Dislike and hide Orlando Theme Parks">
+            <span aria-hidden="true">👎</span>
+          </button>
+        </div>
       </td>
       <td><a href="destinations/orlando-florida-walt-disney-world-universal-incl-epic-univer.html"><strong>Orlando Theme Parks</strong></a> <span class="stat-pill hidden js-partner-badge"></span></td>
       <td><span class="score-badge score-mid">7.5</span></td>
@@ -2048,9 +2339,14 @@
       data-rank="23"
       data-search="puerto rico old san juan · vieques bio bay · el yunque · culebra puerto rico (san juan, vieques bioluminescent bay, el yunque, culebra &amp; island highlights) 84°f caribbean navidad without a passport — roast-pork christmas day, massive san juan nye, and dark-sky bio bay (dec 30+). old san juan nochebuena + dec 25 road trip to guavate&#x27;s la ruta del lechón (el yunque &amp; forts closed dec 25). free distrito t-mobile concert (el gran combo) + midnight fireworks; save vieques bio bay for dec 30–jan 2 (no moonlight). 84°f caribbean 3.5h nonstop · no passport kayak mosquito bay (vieques) — or swim la parguera / paddle laguna grande — on dec 30–jan 2 when moonrise shifts past midnight for 100% moonless, pitch-black bioluminescence (skip dec 23–26 full moon!). ring in 2027 at distrito t-mobile&#x27;s free &quot;sounds of puerto rico&quot; nye concert (el gran combo, milly quezada, tito el bambino) + midnight fireworks, warmed up by la placita de santurce&#x27;s afternoon &quot;tarde buena&quot; street party. celebrate christmas day like a local on guavate&#x27;s la ruta del lechón (pr-184) for crispy slow-roasted pork, pasteles, and live parrandas while city attractions are closed. experience the 200-year-old festival de las máscaras in hatillo on mon dec 28, 2026—thousands in wire-mesh masks, ruffled costumes, floats, and bomba/plena street caravans. hike open el yunque rainforest highlights (juan diego falls, yokahú tower, angelito trail) + beach/kiosk feast at luquillo, paired with a fajardo catamaran snorkel trip to icacos island or culebra&#x27;s flamenco beach.">
       <td>
-        <button type="button" class="like-btn like-btn-compact" data-rank="23" data-style="compact" aria-pressed="false" aria-label="Like Puerto Rico">
-          <span class="heart-icon" aria-hidden="true">♡</span>
-        </button>
+        <div class="vote-group">
+          <button type="button" class="like-btn like-btn-compact" data-rank="23" data-style="compact" aria-pressed="false" aria-label="Like Puerto Rico">
+            <span class="heart-icon" aria-hidden="true">♡</span>
+          </button>
+          <button type="button" class="dislike-btn dislike-btn-compact" data-rank="23" data-name="Puerto Rico" data-style="compact" aria-pressed="false" aria-label="Dislike and hide Puerto Rico">
+            <span aria-hidden="true">👎</span>
+          </button>
+        </div>
       </td>
       <td><a href="destinations/puerto-rico-san-juan-vieques-bioluminescent-bay-el-yunque-cu.html"><strong>Puerto Rico</strong></a> <span class="stat-pill hidden js-partner-badge"></span></td>
       <td><span class="score-badge score-mid">7.5</span></td>
@@ -2070,9 +2366,14 @@
       data-rank="24"
       data-search="san francisco, napa &amp; big sur sf · calistoga hot springs · monterey · reopened hwy 1 san francisco + napa/sonoma + big sur / monterey / carmel iconic sf holiday lights, newly reopened big sur highway 1, whale watching, and calistoga hot springs — pack rain gear. grace cathedral christmas eve, fairmont 22-ft gingerbread house, sf lightscape &amp; warriors game open dec 25. free 15-min midnight fireworks off pier 14 + top of the mark centennial gala (note: active rainy pacific forecast). 57°f (rainy 2026) 6.5h nonstop driving newly reopened end-to-end highway 1 through big sur (bixby bridge, point lobos, pfeiffer beach &amp; cliffside drinks at nepenthe) winter wildlife trifecta on the coast: monterey bay gray whale watching, elkhorn slough sea otter kayaking, and elephant seals at point reyes or año nuevo san francisco holiday magic: grace cathedral christmas eve, fairmont 22-ft gingerbread house, lightscape at sf botanical garden (open dec 25), illuminate sf, and warriors christmas night basketball san francisco nye waterfront midnight fireworks paired with a bay cruise, embarcadero dinner (waterbar/epic steak), nob hill gala (top of the mark / tonga room), or live music (sfjazz / fillmore) geothermal hot springs &amp; winter wine country: calistoga mineral pools &amp; mud baths (indian springs / solage / dr. wilkinson&#x27;s), carmel&#x27;s silent refuge thermal spa, and cozy napa/sonoma estate tastings">
       <td>
-        <button type="button" class="like-btn like-btn-compact" data-rank="24" data-style="compact" aria-pressed="false" aria-label="Like San Francisco, Napa &amp; Big Sur">
-          <span class="heart-icon" aria-hidden="true">♡</span>
-        </button>
+        <div class="vote-group">
+          <button type="button" class="like-btn like-btn-compact" data-rank="24" data-style="compact" aria-pressed="false" aria-label="Like San Francisco, Napa &amp; Big Sur">
+            <span class="heart-icon" aria-hidden="true">♡</span>
+          </button>
+          <button type="button" class="dislike-btn dislike-btn-compact" data-rank="24" data-name="San Francisco, Napa &amp; Big Sur" data-style="compact" aria-pressed="false" aria-label="Dislike and hide San Francisco, Napa &amp; Big Sur">
+            <span aria-hidden="true">👎</span>
+          </button>
+        </div>
       </td>
       <td><a href="destinations/san-francisco-napa-sonoma-big-sur-monterey-carmel.html"><strong>San Francisco, Napa &amp; Big Sur</strong></a> <span class="stat-pill hidden js-partner-badge"></span></td>
       <td><span class="score-badge score-mid">7.5</span></td>
@@ -2092,9 +2393,14 @@
       data-rank="25"
       data-search="santa fe, taos &amp; albuquerque canyon road farolitos · pueblos · hot springs · skiing new mexico: santa fe, taos, albuquerque america&#x27;s most atmospheric christmas eve (farolitos &amp; piñon fires), mineral hot springs, skiing, and plaza midnight fireworks. free dec 24 canyon road farolito walk, pueblo ceremonial dances, and 365-day ojo caliente mineral springs. free santa fe plaza countdown where a glowing zia rises at midnight with la fonda rooftop fireworks. 41°f sunny 1-stop (~7–8h) canyon road christmas eve farolito walk (santa fe, dec 24, free) paired with cathedral basilica midnight mass or pueblo christmas ceremonies santa fe new year&#x27;s eve on the plaza (zia rising + fireworks from la fonda roof) stacked with sky railway&#x27;s 21+ new year&#x27;s train — or taos ski valley&#x27;s nye torchlight parade &amp; fireworks winter mineral soaking at ojo caliente mineral springs (walk-in, open 365 days) and ten thousand waves / izanami in the snowy pines peak winter wildlife migration at bosque del apache national wildlife refuge (tens of thousands of sandhill cranes &amp; snow geese at dawn) plus bandelier national monument &amp; valles caldera snowshoeing alpine skiing at taos ski valley or ski santa fe combined with abq biopark river of lights (on open dates dec 23, 26–30, jan 2–3), sandia peak aerial tramway, and meow wolf santa fe">
       <td>
-        <button type="button" class="like-btn like-btn-compact" data-rank="25" data-style="compact" aria-pressed="false" aria-label="Like Santa Fe, Taos &amp; Albuquerque">
-          <span class="heart-icon" aria-hidden="true">♡</span>
-        </button>
+        <div class="vote-group">
+          <button type="button" class="like-btn like-btn-compact" data-rank="25" data-style="compact" aria-pressed="false" aria-label="Like Santa Fe, Taos &amp; Albuquerque">
+            <span class="heart-icon" aria-hidden="true">♡</span>
+          </button>
+          <button type="button" class="dislike-btn dislike-btn-compact" data-rank="25" data-name="Santa Fe, Taos &amp; Albuquerque" data-style="compact" aria-pressed="false" aria-label="Dislike and hide Santa Fe, Taos &amp; Albuquerque">
+            <span aria-hidden="true">👎</span>
+          </button>
+        </div>
       </td>
       <td><a href="destinations/new-mexico-santa-fe-taos-albuquerque.html"><strong>Santa Fe, Taos &amp; Albuquerque</strong></a> <span class="stat-pill hidden js-partner-badge"></span></td>
       <td><span class="score-badge score-mid">7.5</span></td>
@@ -2114,9 +2420,14 @@
       data-rank="26"
       data-search="seattle, leavenworth &amp; oregon coast bavarian village · hoh rainforest · portland · mt. hood pacific northwest (seattle, leavenworth, olympic np / hoh rainforest, portland, mt. hood / mt. rainier) snowy bavarian christmas village lights, misty rainforests, migrating gray whales, and iconic space needle midnight fireworks. leavenworth&#x27;s 500k lights, seattle christmas market (thru dec 27), and seahawks&#x27; first christmas night home game. free midnight space needle pyrotechnic &amp; drone show + chihuly/mopop galas (portland has drone shows only). 45°f misty (snow east) 6h nonstop (sea/pdx) alaska airlines new year&#x27;s at the needle (seattle) — massive midnight pyrotechnics, light &amp; drone show off the space needle + seattle center live celebration or chihuly glasshouse / mopop indulgence gala. leavenworth bavarian village of lights (wa) — 500,000+ holiday lights glowing nightly in a snow-blanketed cascade village, paired with the year-round tumwater twister alpine coaster and nearby stevens pass skiing. oregon coast winter whale watch week (dec 27–31) &amp; king tides — ranger-staffed headlands (depoe bay, boiler bay, cannon beach) to watch 15,000 southward-migrating gray whales and dramatic winter storm surf. hoh rain forest &amp; cozy historic lodges (olympic np) — walk the misty, emerald hall of mosses (upper hoh road is open) and warm up by roaring fireplaces at lake quinault lodge or oceanfront kalaloch lodge. pacific northwest holiday lights, spas &amp; skiing — pair seattle&#x27;s christmas market (through dec 27) &amp; wildlanterns or portland&#x27;s peacock lane &amp; the grotto with mt. hood skiing/cosmic tubing and steaming mineral soaks at carson hot springs, mcmenamins edgefield, or knot springs.">
       <td>
-        <button type="button" class="like-btn like-btn-compact" data-rank="26" data-style="compact" aria-pressed="false" aria-label="Like Seattle, Leavenworth &amp; Oregon Coast">
-          <span class="heart-icon" aria-hidden="true">♡</span>
-        </button>
+        <div class="vote-group">
+          <button type="button" class="like-btn like-btn-compact" data-rank="26" data-style="compact" aria-pressed="false" aria-label="Like Seattle, Leavenworth &amp; Oregon Coast">
+            <span class="heart-icon" aria-hidden="true">♡</span>
+          </button>
+          <button type="button" class="dislike-btn dislike-btn-compact" data-rank="26" data-name="Seattle, Leavenworth &amp; Oregon Coast" data-style="compact" aria-pressed="false" aria-label="Dislike and hide Seattle, Leavenworth &amp; Oregon Coast">
+            <span aria-hidden="true">👎</span>
+          </button>
+        </div>
       </td>
       <td><a href="destinations/pacific-northwest-seattle-leavenworth-bavarian-christmas-vil.html"><strong>Seattle, Leavenworth &amp; Oregon Coast</strong></a> <span class="stat-pill hidden js-partner-badge"></span></td>
       <td><span class="score-badge score-mid">7.5</span></td>
@@ -2136,9 +2447,14 @@
       data-rank="27"
       data-search="us virgin islands st. thomas · st. john · st. croix us virgin islands (st. thomas, st. john, st. croix) no-passport turquoise snorkeling with sea turtles, sapphire beach midnight fireworks, and st. croix&#x27;s crucian festival. coral bay christmas eve boat parade (st. john) &amp; beachfront christmas dinners at lovango or the buccaneer. free sapphire beach party &amp; midnight fireworks (stt) or st. croix&#x27;s 74th crucian christmas festival (thru jan 2). 85°f caribbean 4h nonstop · no passport 74th crucian christmas festival on st. croix (dec 26–jan 2): free nightly festival village concerts, crucian food fair (dec 30), predawn j&#x27;ouvert &amp; all-white nye (dec 31), and adults&#x27; parade + grand finale fireworks (jan 2). virgin islands national park on st. john: snorkel with green sea turtles at maho bay and trunk bay&#x27;s underwater trail, hike reef bay trail petroglyphs or ram head, and catch sunset live music at the windmill bar. sapphire beach bar nye beach party &amp; midnight fireworks (st. thomas) — or cruz bay&#x27;s walkable nye street bar-hop &amp; dr!nk / lovango rum bar ball drop (st. john). buck island reef national monument snorkel sail + cane bay wall diving + salt river bay bioluminescent kayak tour (timed for dec 28–jan 2 waning moon) on st. croix. offshore island-hopping without a passport: pizza pi vi floating pizza boat &amp; sea turtle catamaran sail at christmas cove, lovango resort &amp; beach club day pass, and water island&#x27;s honeymoon beach.">
       <td>
-        <button type="button" class="like-btn like-btn-compact" data-rank="27" data-style="compact" aria-pressed="false" aria-label="Like US Virgin Islands">
-          <span class="heart-icon" aria-hidden="true">♡</span>
-        </button>
+        <div class="vote-group">
+          <button type="button" class="like-btn like-btn-compact" data-rank="27" data-style="compact" aria-pressed="false" aria-label="Like US Virgin Islands">
+            <span class="heart-icon" aria-hidden="true">♡</span>
+          </button>
+          <button type="button" class="dislike-btn dislike-btn-compact" data-rank="27" data-name="US Virgin Islands" data-style="compact" aria-pressed="false" aria-label="Dislike and hide US Virgin Islands">
+            <span aria-hidden="true">👎</span>
+          </button>
+        </div>
       </td>
       <td><a href="destinations/us-virgin-islands-st-thomas-st-john-st-croix.html"><strong>US Virgin Islands</strong></a> <span class="stat-pill hidden js-partner-badge"></span></td>
       <td><span class="score-badge score-mid">7.5</span></td>
@@ -2158,9 +2474,14 @@
       data-rank="28"
       data-search="utah: park city, slc &amp; red rocks park city · salt lake city · zion · bryce · arches utah: park city / salt lake city + zion / bryce / arches (winter) uncrowded snowy red-rock parks, 95°f crater soaking, and slc&#x27;s historic nye (nhl winter classic + post malone + fireworks). canyons village dec 24 torchlight parade, restored full temple square lights, and homestead crater open dec 25. huge dec 31 double-header: outdoor nhl winter classic (4 pm), post malone/alesso, and free gateway midnight fireworks. 32°f–52°f 5.5h nonstop (slc) experience salt lake city&#x27;s historic nye 2026 double-header: the outdoor nhl winter classic (utah mammoth vs. avalanche at rice-eccles stadium, 4 pm) followed by post malone/alesso or free midnight fireworks at the gateway&#x27;s &quot;last hurrah!&quot; celebrate christmas eve in park city with skiing, the historic main street snow globe art stroll, and the canyons village torchlight parade &amp; fireworks (~6 pm) followed by an alpine holiday feast. hike snow-dusted red rocks without summer crowds: bryce canyon&#x27;s snow-capped hoodoos (microspikes/snowshoes), zion canyon (plus winter dry-suit narrows hike), and/or arches national park (no timed-entry reservations in 2026!). soak or snorkel inside the 95°f geothermal homestead crater in midway (open christmas day!) paired with alpine dining and drinks at sundance mountain resort&#x27;s tree room &amp; historic owl bar. walk the newly restored, full-scale temple square christmas lights in slc (first full display since 2019), tour grand america&#x27;s holiday windows, and catch the utah jazz vs. ny knicks (dec 30) at delta center.">
       <td>
-        <button type="button" class="like-btn like-btn-compact" data-rank="28" data-style="compact" aria-pressed="false" aria-label="Like Utah: Park City, SLC &amp; Red Rocks">
-          <span class="heart-icon" aria-hidden="true">♡</span>
-        </button>
+        <div class="vote-group">
+          <button type="button" class="like-btn like-btn-compact" data-rank="28" data-style="compact" aria-pressed="false" aria-label="Like Utah: Park City, SLC &amp; Red Rocks">
+            <span class="heart-icon" aria-hidden="true">♡</span>
+          </button>
+          <button type="button" class="dislike-btn dislike-btn-compact" data-rank="28" data-name="Utah: Park City, SLC &amp; Red Rocks" data-style="compact" aria-pressed="false" aria-label="Dislike and hide Utah: Park City, SLC &amp; Red Rocks">
+            <span aria-hidden="true">👎</span>
+          </button>
+        </div>
       </td>
       <td><a href="destinations/utah-park-city-salt-lake-city-zion-bryce-arches-winter.html"><strong>Utah: Park City, SLC &amp; Red Rocks</strong></a> <span class="stat-pill hidden js-partner-badge"></span></td>
       <td><span class="score-badge score-mid">7.5</span></td>
@@ -2180,9 +2501,14 @@
       data-rank="29"
       data-search="big island, hawaii kona · kohala coast · volcanoes np · mauna kea big island, hawaii potential kīlauea lava eruption (projected dec 26–jan 5!), manta night snorkel, and mauna kea stars — quiet nye &amp; tough car rentals. fairmont orchid canoe santa, hilo garden enchantment lights (dec 23–24), and oceanfront resort dinners. no big public fireworks; book a kohala resort gala (mauna kea beach / hilton) or an offshore nye fireworks cruise. 82°f sunny coast 1-stop (12–14h) hawaiʻi volcanoes national park &amp; newly reopened kīlauea visitor center — usgs forecasts kīlauea eruption episode 59 between dec 26, 2026 and jan 5, 2027 (right during the trip!) kona manta ray night snorkel (keauhou / makako bay) — world-famous twilight/night encounter with giant reef mantas (book immediately) mauna kea sunset &amp; stargazing (summit sunset + 9,200-ft vis telescope viewing) — some of the clearest winter night skies on earth humpback whale watching cruise &amp; kealakekua bay (captain cook) snorkeling — peak winter whale arrival plus pristine marine life conservation district reef hāmākua coast &amp; north kohala scenic loop — pololū valley hike, waipiʻo valley lookout, ʻakaka falls, pepeʻekeo scenic drive, and hawaiʻi tropical bioreserve &amp; garden">
       <td>
-        <button type="button" class="like-btn like-btn-compact" data-rank="29" data-style="compact" aria-pressed="false" aria-label="Like Big Island, Hawaii">
-          <span class="heart-icon" aria-hidden="true">♡</span>
-        </button>
+        <div class="vote-group">
+          <button type="button" class="like-btn like-btn-compact" data-rank="29" data-style="compact" aria-pressed="false" aria-label="Like Big Island, Hawaii">
+            <span class="heart-icon" aria-hidden="true">♡</span>
+          </button>
+          <button type="button" class="dislike-btn dislike-btn-compact" data-rank="29" data-name="Big Island, Hawaii" data-style="compact" aria-pressed="false" aria-label="Dislike and hide Big Island, Hawaii">
+            <span aria-hidden="true">👎</span>
+          </button>
+        </div>
       </td>
       <td><a href="destinations/big-island-hawaii.html"><strong>Big Island, Hawaii</strong></a> <span class="stat-pill hidden js-partner-badge"></span></td>
       <td><span class="score-badge score-low">6.5</span></td>
@@ -2202,9 +2528,14 @@
       data-rank="30"
       data-search="kauai, hawaii poʻipū south shore · waimea canyon · hanalei kauai, hawaii reopened waimea canyon, nā pali whale sails, and emerald scenery — best for nature lovers, not big nye fireworks. koloa union church candlelight service, festival of lights (closed dec 25), and 1 hotel / poʻipū christmas feasts. very low-key (no confirmed big public fireworks); standout option is 1 hotel hanalei bay&#x27;s $315 adults-only soirée. 79°f lush 1-stop (13–15h) waimea canyon &amp; kōkeʻe state parks — freshly reopened nov 7, 2026 post-hurricane lowell; canyon lookouts + waipoʻo falls hike nā pali coast winter catamaran &amp; humpback whale-watch sail (capt. andy&#x27;s / holo holo from sheltered port allen) + kauai helicopter tour 1 hotel hanalei bay welina terrace adults-only nye soirée ($315++, dj until 1 am) &amp; jan 1–2 island dawn benefit concert at anaina hou (string cheese incident / dead &amp; co members) south shore winter sun &amp; coastal adventures — poʻipū beach (turtles &amp; monk seals), mahaʻulepu heritage trail, spouting horn, and allerton/mcbryde botanical gardens wailua river kayak &amp; hike to secret falls (uluwehi falls — reopened late nov/early dec 2026) paired with north shore big-wave surf watching at hanalei bay &amp; anara/bamford spa relaxation">
       <td>
-        <button type="button" class="like-btn like-btn-compact" data-rank="30" data-style="compact" aria-pressed="false" aria-label="Like Kauai, Hawaii">
-          <span class="heart-icon" aria-hidden="true">♡</span>
-        </button>
+        <div class="vote-group">
+          <button type="button" class="like-btn like-btn-compact" data-rank="30" data-style="compact" aria-pressed="false" aria-label="Like Kauai, Hawaii">
+            <span class="heart-icon" aria-hidden="true">♡</span>
+          </button>
+          <button type="button" class="dislike-btn dislike-btn-compact" data-rank="30" data-name="Kauai, Hawaii" data-style="compact" aria-pressed="false" aria-label="Dislike and hide Kauai, Hawaii">
+            <span aria-hidden="true">👎</span>
+          </button>
+        </div>
       </td>
       <td><a href="destinations/kauai-hawaii.html"><strong>Kauai, Hawaii</strong></a> <span class="stat-pill hidden js-partner-badge"></span></td>
       <td><span class="score-badge score-low">6.5</span></td>
@@ -2217,6 +2548,17 @@
         </tbody>
       </table>
     </div>
+
+    <details id="hiddenDrawer" class="disclosure hidden" style="margin-top:20px;">
+      <summary>🚫 Hidden / Disliked Destinations (<span class="js-disliked-count">0</span>) — tap to restore</summary>
+      <div class="disclosure-body">
+        <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;margin:6px 0 10px;">
+          <span style="color:var(--muted);font-size:0.84rem;">Disliked places are hidden automatically. Click any pill to restore it:</span>
+          <button type="button" id="btnRestoreAll" class="btn-secondary">Restore All</button>
+        </div>
+        <div id="hiddenPills" class="shortlist-pills"></div>
+      </div>
+    </details>
 
     <details class="disclosure" id="calendar-traps" style="margin-top:32px;">
       <summary>📅 Holiday Closure Cheat Sheet (Dec 23 – Jan 1) — tap to expand</summary>
@@ -2258,6 +2600,11 @@
     const chkNonstop = document.getElementById('chkNonstop');
     const chkZeroFlight = document.getElementById('chkZeroFlight');
     const chkMediumRisk = document.getElementById('chkMediumRisk');
+    const chkShowHidden = document.getElementById('chkShowHidden');
+    const lblShowHidden = document.getElementById('lblShowHidden');
+    const hiddenDrawer = document.getElementById('hiddenDrawer');
+    const hiddenPills = document.getElementById('hiddenPills');
+    const btnRestoreAll = document.getElementById('btnRestoreAll');
     const matchCount = document.getElementById('matchCount');
     const cards = Array.from(document.querySelectorAll('.dest-card'));
     const rows = Array.from(document.querySelectorAll('#tableBody tr'));
@@ -2290,6 +2637,7 @@
 
       const checkEl = (el) => {
         const vibes = el.dataset.vibes.split(',');
+        const okVisible = chkShowHidden.checked || el.dataset.disliked !== '1';
         const okVibe = activeVibe === 'all' || vibes.includes(activeVibe);
         const okLiked = !chkLiked.checked || el.dataset.liked === '1';
         const okPartner = partnerFilterMode === null
@@ -2300,7 +2648,7 @@
         const okZero = !chkZeroFlight.checked || el.dataset.zeroflight === '1';
         const okRisk = !chkMediumRisk.checked || el.dataset.risk === 'Medium';
         const okSearch = !q || el.dataset.search.includes(q);
-        return okVibe && okLiked && okPartner && okMid && okNonstop && okZero && okRisk && okSearch;
+        return okVisible && okVibe && okLiked && okPartner && okMid && okNonstop && okZero && okRisk && okSearch;
       };
 
       cards.forEach(c => {
@@ -2311,13 +2659,16 @@
       rows.forEach(r => {
         r.classList.toggle('hidden', !checkEl(r));
       });
-      matchCount.textContent = `Showing ${shown} of ${cards.length}`;
+      const hiddenCount = window.HolidayLikes.getDislikes().size;
+      matchCount.textContent = hiddenCount > 0 && !chkShowHidden.checked
+        ? `Showing ${shown} of ${cards.length - hiddenCount} (${hiddenCount} hidden)`
+        : `Showing ${shown} of ${cards.length}`;
       btnToggleLikedFilter.textContent = chkLiked.checked ? 'Show All' : 'Filter to Liked';
       btnFilterPartner.textContent = partnerFilterMode === 'partner' ? 'Show All 30' : '💌 Shared Picks';
       btnFilterMutual.textContent = partnerFilterMode === 'mutual' ? 'Show All 30' : '💞 Mutual Matches';
     }
 
-    window.__onLikesUpdated = function(likes, sharedLikes) {
+    window.__onLikesUpdated = function(likes, sharedLikes, dislikes) {
       if (likes.size > 0) {
         shortlistBar.classList.remove('hidden');
         const sorted = Array.from(likes).sort((a, b) => Number(a) - Number(b));
@@ -2342,6 +2693,28 @@
       } else {
         shortlistBar.classList.add('hidden');
         if (chkLiked.checked) chkLiked.checked = false;
+      }
+
+      if (dislikes && dislikes.size > 0) {
+        lblShowHidden.classList.remove('hidden');
+        hiddenDrawer.classList.remove('hidden');
+        const sortedDis = Array.from(dislikes).sort((a, b) => Number(a) - Number(b));
+        hiddenPills.innerHTML = '';
+        sortedDis.forEach(r => {
+          const card = cardByRank.get(r);
+          if (!card) return;
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'btn-secondary';
+          btn.textContent = `↺ ${card.dataset.name}`;
+          btn.title = 'Click to restore destination';
+          btn.addEventListener('click', () => window.HolidayLikes.toggleDislike(r, card.dataset.name));
+          hiddenPills.appendChild(btn);
+        });
+      } else {
+        lblShowHidden.classList.add('hidden');
+        hiddenDrawer.classList.add('hidden');
+        if (chkShowHidden.checked) chkShowHidden.checked = false;
       }
 
       if (sharedLikes.size > 0) {
@@ -2377,10 +2750,12 @@
       });
     });
 
-    [searchInput, chkLiked, chkMidnight, chkNonstop, chkZeroFlight, chkMediumRisk].forEach(el => {
+    [searchInput, chkLiked, chkMidnight, chkNonstop, chkZeroFlight, chkMediumRisk, chkShowHidden].forEach(el => {
       el.addEventListener('input', applyFilters);
       el.addEventListener('change', applyFilters);
     });
+
+    btnRestoreAll.addEventListener('click', () => window.HolidayLikes.clearDislikes());
 
     btnToggleLikedFilter.addEventListener('click', () => {
       partnerFilterMode = null;

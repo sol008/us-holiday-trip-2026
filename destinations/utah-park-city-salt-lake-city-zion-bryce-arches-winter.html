@@ -12,10 +12,16 @@
     <div class="topbar-inner">
       <a class="brand" href="../index.html">← All 30 Destinations</a>
       <div class="nav-links">
-        <button type="button" class="like-btn" data-rank="28" aria-pressed="false" aria-label="Like Utah: Park City, SLC &amp; Red Rocks">
-          <span class="heart-icon" aria-hidden="true">♡</span>
-          <span class="like-label">Like</span>
-        </button>
+        <div class="vote-group">
+          <button type="button" class="like-btn" data-rank="28" aria-pressed="false" aria-label="Like Utah: Park City, SLC &amp; Red Rocks">
+            <span class="heart-icon" aria-hidden="true">♡</span>
+            <span class="like-label">Like</span>
+          </button>
+          <button type="button" class="dislike-btn" data-rank="28" data-name="Utah: Park City, SLC &amp; Red Rocks" aria-pressed="false" aria-label="Dislike and hide Utah: Park City, SLC &amp; Red Rocks">
+            <span aria-hidden="true">👎</span>
+            <span class="dislike-label">Hide</span>
+          </button>
+        </div>
         <a class="topbar-liked-pill" href="../index.html#all-destinations">♥ <span class="js-liked-count">0</span> Liked</a>
         <select class="nav-select" aria-label="Jump to destination" onchange="if(this.value) location.href=this.value;">
           <option value="">Jump to destination…</option>
@@ -64,10 +70,16 @@
       </div>
       <h1>Utah: Park City, SLC &amp; Red Rocks</h1>
       <p class="hero-sub">Park City · Salt Lake City · Zion · Bryce · Arches — Uncrowded snowy red-rock parks, 95°F crater soaking, and SLC&#x27;s historic NYE (NHL Winter Classic + Post Malone + fireworks).</p>
-      <button type="button" class="like-btn like-btn-hero" data-rank="28" data-style="hero" aria-pressed="false" aria-label="Like Utah: Park City, SLC &amp; Red Rocks">
-        <span class="heart-icon" aria-hidden="true">♡</span>
-        <span class="like-label">Like this Destination</span>
-      </button>
+      <div class="vote-group">
+        <button type="button" class="like-btn like-btn-hero" data-rank="28" data-style="hero" aria-pressed="false" aria-label="Like Utah: Park City, SLC &amp; Red Rocks">
+          <span class="heart-icon" aria-hidden="true">♡</span>
+          <span class="like-label">Like this Destination</span>
+        </button>
+        <button type="button" class="dislike-btn dislike-btn-hero" data-rank="28" data-name="Utah: Park City, SLC &amp; Red Rocks" data-style="hero" aria-pressed="false" aria-label="Dislike and hide Utah: Park City, SLC &amp; Red Rocks">
+          <span aria-hidden="true">👎</span>
+          <span class="dislike-label">Dislike &amp; Hide</span>
+        </button>
+      </div>
     </div>
   </section>
 

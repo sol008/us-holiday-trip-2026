@@ -12,10 +12,16 @@
     <div class="topbar-inner">
       <a class="brand" href="../index.html">← All 30 Destinations</a>
       <div class="nav-links">
-        <button type="button" class="like-btn" data-rank="5" aria-pressed="false" aria-label="Like Multi-Stop &amp; Road Trip Combos">
-          <span class="heart-icon" aria-hidden="true">♡</span>
-          <span class="like-label">Like</span>
-        </button>
+        <div class="vote-group">
+          <button type="button" class="like-btn" data-rank="5" aria-pressed="false" aria-label="Like Multi-Stop &amp; Road Trip Combos">
+            <span class="heart-icon" aria-hidden="true">♡</span>
+            <span class="like-label">Like</span>
+          </button>
+          <button type="button" class="dislike-btn" data-rank="5" data-name="Multi-Stop &amp; Road Trip Combos" aria-pressed="false" aria-label="Dislike and hide Multi-Stop &amp; Road Trip Combos">
+            <span aria-hidden="true">👎</span>
+            <span class="dislike-label">Hide</span>
+          </button>
+        </div>
         <a class="topbar-liked-pill" href="../index.html#all-destinations">♥ <span class="js-liked-count">0</span> Liked</a>
         <select class="nav-select" aria-label="Jump to destination" onchange="if(this.value) location.href=this.value;">
           <option value="">Jump to destination…</option>
@@ -64,10 +70,16 @@
       </div>
       <h1>Multi-Stop &amp; Road Trip Combos</h1>
       <p class="hero-sub">5 Ready-Made 10-Day US Loops — Pair a serene Christmas (Utah parks, New England inns, Keys, or Hawaii) with a blockbuster NYE city finale.</p>
-      <button type="button" class="like-btn like-btn-hero" data-rank="5" data-style="hero" aria-pressed="false" aria-label="Like Multi-Stop &amp; Road Trip Combos">
-        <span class="heart-icon" aria-hidden="true">♡</span>
-        <span class="like-label">Like this Destination</span>
-      </button>
+      <div class="vote-group">
+        <button type="button" class="like-btn like-btn-hero" data-rank="5" data-style="hero" aria-pressed="false" aria-label="Like Multi-Stop &amp; Road Trip Combos">
+          <span class="heart-icon" aria-hidden="true">♡</span>
+          <span class="like-label">Like this Destination</span>
+        </button>
+        <button type="button" class="dislike-btn dislike-btn-hero" data-rank="5" data-name="Multi-Stop &amp; Road Trip Combos" data-style="hero" aria-pressed="false" aria-label="Dislike and hide Multi-Stop &amp; Road Trip Combos">
+          <span aria-hidden="true">👎</span>
+          <span class="dislike-label">Dislike &amp; Hide</span>
+        </button>
+      </div>
     </div>
   </section>
 

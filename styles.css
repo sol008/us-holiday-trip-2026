@@ -537,6 +537,84 @@ a:hover { text-decoration: underline; }
 .like-btn-hero:hover { background: rgba(255,255,255,0.26); border-color: #ffffff; color: #ffffff; }
 .like-btn-hero[aria-pressed="true"] { background: var(--heart); border-color: #fb7185; color: #ffffff; }
 
+/* Dislike / Hide Buttons */
+.vote-group {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.dislike-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 6px 11px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--surface-alt);
+  color: var(--muted);
+  font-size: 0.84rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: transform 0.12s ease, background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+  white-space: nowrap;
+}
+.dislike-btn:hover {
+  border-color: var(--closed-text);
+  color: var(--closed-text);
+  transform: scale(1.03);
+}
+.dislike-btn[aria-pressed="true"] {
+  background: var(--closed-bg);
+  border-color: var(--closed-text);
+  color: var(--closed-text);
+}
+.dislike-btn-compact { padding: 4px 8px; font-size: 0.8rem; }
+.dislike-btn-hero {
+  background: rgba(255,255,255,0.1);
+  border-color: rgba(255,255,255,0.28);
+  color: rgba(255,255,255,0.9);
+  padding: 8px 14px;
+  font-size: 0.88rem;
+}
+.dislike-btn-hero:hover { background: rgba(255,255,255,0.2); border-color: #ffffff; color: #ffffff; }
+.dislike-btn-hero[aria-pressed="true"] { background: #7f1d1d; border-color: #fca5a5; color: #ffffff; }
+
+.dest-card.is-disliked, #tableBody tr.is-disliked {
+  opacity: 0.58;
+}
+.dest-card.is-disliked {
+  border-style: dashed;
+}
+
+.undo-toast {
+  position: fixed;
+  right: 20px;
+  bottom: 20px;
+  z-index: 100;
+  background: var(--text);
+  color: var(--bg);
+  padding: 11px 16px;
+  border-radius: 12px;
+  box-shadow: 0 10px 28px rgba(0,0,0,0.25);
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 0.88rem;
+  font-weight: 600;
+  max-width: calc(100vw - 40px);
+}
+.undo-toast button {
+  background: var(--accent);
+  color: #ffffff;
+  border: none;
+  border-radius: 7px;
+  padding: 5px 11px;
+  font-weight: 700;
+  font-size: 0.82rem;
+  cursor: pointer;
+}
+.undo-toast button:hover { opacity: 0.9; }
+
 .badge-mutual {
   background: #fce7f3;
   color: #9d174d;

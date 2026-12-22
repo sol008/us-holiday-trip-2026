@@ -12,10 +12,16 @@
     <div class="topbar-inner">
       <a class="brand" href="../index.html">← All 30 Destinations</a>
       <div class="nav-links">
-        <button type="button" class="like-btn" data-rank="19" aria-pressed="false" aria-label="Like Lake Tahoe &amp; Mammoth Lakes">
-          <span class="heart-icon" aria-hidden="true">♡</span>
-          <span class="like-label">Like</span>
-        </button>
+        <div class="vote-group">
+          <button type="button" class="like-btn" data-rank="19" aria-pressed="false" aria-label="Like Lake Tahoe &amp; Mammoth Lakes">
+            <span class="heart-icon" aria-hidden="true">♡</span>
+            <span class="like-label">Like</span>
+          </button>
+          <button type="button" class="dislike-btn" data-rank="19" data-name="Lake Tahoe &amp; Mammoth Lakes" aria-pressed="false" aria-label="Dislike and hide Lake Tahoe &amp; Mammoth Lakes">
+            <span aria-hidden="true">👎</span>
+            <span class="dislike-label">Hide</span>
+          </button>
+        </div>
         <a class="topbar-liked-pill" href="../index.html#all-destinations">♥ <span class="js-liked-count">0</span> Liked</a>
         <select class="nav-select" aria-label="Jump to destination" onchange="if(this.value) location.href=this.value;">
           <option value="">Jump to destination…</option>
@@ -64,10 +70,16 @@
       </div>
       <h1>Lake Tahoe &amp; Mammoth Lakes</h1>
       <p class="hero-sub">South/North Tahoe · Stateline Casinos · Eastern Sierra — White Christmas snow forecast, massive Heavenly Gondola Ball Drop &amp; casino nightlife, plus Eastern Sierra hot springs.</p>
-      <button type="button" class="like-btn like-btn-hero" data-rank="19" data-style="hero" aria-pressed="false" aria-label="Like Lake Tahoe &amp; Mammoth Lakes">
-        <span class="heart-icon" aria-hidden="true">♡</span>
-        <span class="like-label">Like this Destination</span>
-      </button>
+      <div class="vote-group">
+        <button type="button" class="like-btn like-btn-hero" data-rank="19" data-style="hero" aria-pressed="false" aria-label="Like Lake Tahoe &amp; Mammoth Lakes">
+          <span class="heart-icon" aria-hidden="true">♡</span>
+          <span class="like-label">Like this Destination</span>
+        </button>
+        <button type="button" class="dislike-btn dislike-btn-hero" data-rank="19" data-name="Lake Tahoe &amp; Mammoth Lakes" data-style="hero" aria-pressed="false" aria-label="Dislike and hide Lake Tahoe &amp; Mammoth Lakes">
+          <span aria-hidden="true">👎</span>
+          <span class="dislike-label">Dislike &amp; Hide</span>
+        </button>
+      </div>
     </div>
   </section>
 
