@@ -41,17 +41,42 @@
 
     document.querySelectorAll('.js-jump-tab[data-jump-tab]').forEach(btn => {
       btn.addEventListener('click', () => {
-        const target = btn.dataset.jumpTab;
+        const rawTarget = btn.dataset.jumpTab;
+        const target = rawTarget === 'spirit' ? 'activities' : rawTarget;
         if (tabs.some(t => t.dataset.tab === target)) {
           activate(target, true);
+          if (btn.dataset.jumpSec) {
+            const secBtn = document.querySelector(`.act-sec-pill[data-act-sec="${btn.dataset.jumpSec}"]`);
+            if (secBtn) secBtn.click();
+          }
           const bar = document.querySelector('.report-tabs-bar');
           if (bar) window.scrollTo({ top: bar.offsetTop - 58, behavior: 'smooth' });
         }
       });
     });
 
-    const hash = location.hash.replace('#', '');
+    const rawHash = location.hash.replace('#', '');
+    const hash = rawHash === 'spirit' ? 'activities' : rawHash;
     if (tabs.some(t => t.dataset.tab === hash)) activate(hash, false);
+  }
+
+  // 1b. Things To Do Sub-Section Filter Pills
+  function initActSectionFilter() {
+    const pills = Array.from(document.querySelectorAll('.act-sec-pill[data-act-sec]'));
+    const secs = Array.from(document.querySelectorAll('[data-act-sec-card]'));
+    if (!pills.length || !secs.length) return;
+    pills.forEach(pill => {
+      pill.addEventListener('click', () => {
+        pills.forEach(p => p.classList.remove('active'));
+        pill.classList.add('active');
+        const target = pill.dataset.actSec;
+        secs.forEach(s => {
+          const hide = target !== 'all' && s.dataset.actSecCard !== target;
+          s.classList.toggle('hidden', hide);
+          s.hidden = hide;
+        });
+      });
+    });
   }
 
   // 2. Day-by-Day Filter Pills
@@ -235,6 +260,7 @@
 
   const boot = () => {
     initTabs();
+    initActSectionFilter();
     initDayFilter();
     initChecklist();
     initActivitiesTable();
