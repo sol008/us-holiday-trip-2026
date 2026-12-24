@@ -49,6 +49,10 @@
             const secBtn = document.querySelector(`.act-sec-pill[data-act-sec="${btn.dataset.jumpSec}"]`);
             if (secBtn) secBtn.click();
           }
+          if (btn.dataset.jumpWsec) {
+            const wBtn = document.querySelector(`.wx-sec-pill[data-wx-sec="${btn.dataset.jumpWsec}"]`);
+            if (wBtn) wBtn.click();
+          }
           const bar = document.querySelector('.report-tabs-bar');
           if (bar) window.scrollTo({ top: bar.offsetTop - 58, behavior: 'smooth' });
         }
@@ -62,29 +66,52 @@
         const mb = document.querySelector('.act-sec-pill[data-act-sec="movies"]');
         if (mb) mb.click();
       }, 0);
+    } else if (rawHash === 'shopping') {
+      activate('weather', false);
+      setTimeout(() => {
+        const sb = document.querySelector('.wx-sec-pill[data-wx-sec="shopping"]');
+        if (sb) sb.click();
+      }, 0);
     } else {
       const hash = rawHash === 'spirit' ? 'activities' : rawHash;
       if (tabs.some(t => t.dataset.tab === hash)) activate(hash, false);
     }
   }
 
-  // 1b. Things To Do Sub-Section Filter Pills
+  // 1b. Things To Do & Weather/Shopping Sub-Section Filter Pills
   function initActSectionFilter() {
     const pills = Array.from(document.querySelectorAll('.act-sec-pill[data-act-sec]'));
     const secs = Array.from(document.querySelectorAll('[data-act-sec-card]'));
-    if (!pills.length || !secs.length) return;
-    pills.forEach(pill => {
-      pill.addEventListener('click', () => {
-        pills.forEach(p => p.classList.remove('active'));
-        pill.classList.add('active');
-        const target = pill.dataset.actSec;
-        secs.forEach(s => {
-          const hide = target !== 'all' && s.dataset.actSecCard !== target;
-          s.classList.toggle('hidden', hide);
-          s.hidden = hide;
+    if (pills.length && secs.length) {
+      pills.forEach(pill => {
+        pill.addEventListener('click', () => {
+          pills.forEach(p => p.classList.remove('active'));
+          pill.classList.add('active');
+          const target = pill.dataset.actSec;
+          secs.forEach(s => {
+            const hide = target !== 'all' && s.dataset.actSecCard !== target;
+            s.classList.toggle('hidden', hide);
+            s.hidden = hide;
+          });
         });
       });
-    });
+    }
+    const wpills = Array.from(document.querySelectorAll('.wx-sec-pill[data-wx-sec]'));
+    const wsecs = Array.from(document.querySelectorAll('[data-wx-sec-card]'));
+    if (wpills.length && wsecs.length) {
+      wpills.forEach(pill => {
+        pill.addEventListener('click', () => {
+          wpills.forEach(p => p.classList.remove('active'));
+          pill.classList.add('active');
+          const target = pill.dataset.wxSec;
+          wsecs.forEach(s => {
+            const hide = target !== 'all' && s.dataset.wxSecCard !== target;
+            s.classList.toggle('hidden', hide);
+            s.hidden = hide;
+          });
+        });
+      });
+    }
   }
 
   // 2. Day-by-Day Filter Pills
