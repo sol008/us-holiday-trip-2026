@@ -56,8 +56,16 @@
     });
 
     const rawHash = location.hash.replace('#', '');
-    const hash = rawHash === 'spirit' ? 'activities' : rawHash;
-    if (tabs.some(t => t.dataset.tab === hash)) activate(hash, false);
+    if (rawHash === 'movies') {
+      activate('activities', false);
+      setTimeout(() => {
+        const mb = document.querySelector('.act-sec-pill[data-act-sec="movies"]');
+        if (mb) mb.click();
+      }, 0);
+    } else {
+      const hash = rawHash === 'spirit' ? 'activities' : rawHash;
+      if (tabs.some(t => t.dataset.tab === hash)) activate(hash, false);
+    }
   }
 
   // 1b. Things To Do Sub-Section Filter Pills
