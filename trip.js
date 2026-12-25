@@ -53,6 +53,14 @@
             const wBtn = document.querySelector(`.wx-sec-pill[data-wx-sec="${btn.dataset.jumpWsec}"]`);
             if (wBtn) wBtn.click();
           }
+          if (btn.dataset.jumpAnchor) {
+            const anc = document.getElementById(btn.dataset.jumpAnchor);
+            if (anc) {
+              history.replaceState(null, '', '#' + btn.dataset.jumpAnchor);
+              setTimeout(() => anc.scrollIntoView({ behavior: 'smooth', block: 'start' }), 40);
+              return;
+            }
+          }
           const bar = document.querySelector('.report-tabs-bar');
           if (bar) window.scrollTo({ top: bar.offsetTop - 58, behavior: 'smooth' });
         }
@@ -72,6 +80,12 @@
         const sb = document.querySelector('.wx-sec-pill[data-wx-sec="shopping"]');
         if (sb) sb.click();
       }, 0);
+    } else if (rawHash === 'dec25-route-bites') {
+      activate('holidays', false);
+      setTimeout(() => {
+        const anc = document.getElementById('dec25-route-bites');
+        if (anc) anc.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }, 40);
     } else {
       const hash = rawHash === 'spirit' ? 'activities' : rawHash;
       if (tabs.some(t => t.dataset.tab === hash)) activate(hash, false);
