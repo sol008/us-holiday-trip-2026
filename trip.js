@@ -53,14 +53,6 @@
             const wBtn = document.querySelector(`.wx-sec-pill[data-wx-sec="${btn.dataset.jumpWsec}"]`);
             if (wBtn) wBtn.click();
           }
-          if (btn.dataset.jumpAnchor) {
-            const anc = document.getElementById(btn.dataset.jumpAnchor);
-            if (anc) {
-              history.replaceState(null, '', '#' + btn.dataset.jumpAnchor);
-              setTimeout(() => anc.scrollIntoView({ behavior: 'smooth', block: 'start' }), 40);
-              return;
-            }
-          }
           const bar = document.querySelector('.report-tabs-bar');
           if (bar) window.scrollTo({ top: bar.offsetTop - 58, behavior: 'smooth' });
         }
@@ -80,12 +72,6 @@
         const sb = document.querySelector('.wx-sec-pill[data-wx-sec="shopping"]');
         if (sb) sb.click();
       }, 0);
-    } else if (rawHash === 'dec25-route-bites') {
-      activate('holidays', false);
-      setTimeout(() => {
-        const anc = document.getElementById('dec25-route-bites');
-        if (anc) anc.scrollIntoView({ behavior: 'smooth', block: 'start' });
-      }, 40);
     } else {
       const hash = rawHash === 'spirit' ? 'activities' : rawHash;
       if (tabs.some(t => t.dataset.tab === hash)) activate(hash, false);
@@ -307,12 +293,88 @@
     apply();
   }
 
+  // 5. GTA 6 Real-Life Florida Mapping Filter, Search & Gameplay Lightbox
+  function initGtaSection() {
+    const regPills = Array.from(document.querySelectorAll('.gta-reg-pill[data-gta-reg]'));
+    const secs = Array.from(document.querySelectorAll('.gta-region-sec[data-gta-sec]'));
+    const cards = Array.from(document.querySelectorAll('.gta-card[data-gta-card-reg]'));
+    const searchInput = document.getElementById('gtaSearchInput');
+    const countEl = document.getElementById('gtaMatchCount');
+    let activeReg = 'all';
+
+    function applyGtaFilter() {
+      if (!cards.length) return;
+      const q = ((searchInput && searchInput.value) || '').trim().toLowerCase();
+      let shown = 0;
+      cards.forEach(c => {
+        const regOk = activeReg === 'all' || c.dataset.gtaCardReg === activeReg;
+        const txtOk = !q || c.textContent.toLowerCase().includes(q);
+        const ok = regOk && txtOk;
+        c.classList.toggle('hidden', !ok);
+        c.hidden = !ok;
+        if (ok) shown++;
+      });
+      secs.forEach(s => {
+        const anyVis = Array.from(s.querySelectorAll('.gta-card')).some(c => !c.hidden);
+        s.classList.toggle('hidden', !anyVis);
+        s.hidden = !anyVis;
+      });
+      if (countEl) countEl.textContent = `Showing ${shown} of ${cards.length} locations`;
+    }
+
+    regPills.forEach(p => {
+      p.addEventListener('click', () => {
+        regPills.forEach(x => x.classList.remove('active'));
+        p.classList.add('active');
+        activeReg = p.dataset.gtaReg;
+        applyGtaFilter();
+      });
+    });
+    if (searchInput) {
+      searchInput.addEventListener('input', applyGtaFilter);
+      searchInput.addEventListener('change', applyGtaFilter);
+    }
+
+    const dlg = document.getElementById('gtaLightbox');
+    const lbImg = document.getElementById('gtaLbImg');
+    const lbTitle = document.getElementById('gtaLbTitle');
+    const lbBadge = document.getElementById('gtaLbGtaBadge');
+    const lbDesc = document.getElementById('gtaLbDesc');
+    const lbMap = document.getElementById('gtaLbMapLink');
+    const lbClose = document.getElementById('gtaLbClose');
+
+    document.addEventListener('click', (e) => {
+      const btn = e.target.closest('.js-gta-zoom[data-img]');
+      if (!btn || !dlg) return;
+      if (lbImg) {
+        lbImg.src = btn.dataset.img || '';
+        lbImg.alt = btn.dataset.title || 'GTA 6 gameplay screenshot';
+      }
+      if (lbTitle) lbTitle.textContent = btn.dataset.title || '';
+      if (lbBadge) lbBadge.textContent = btn.dataset.gta || '';
+      if (lbDesc) lbDesc.textContent = btn.dataset.desc || '';
+      if (lbMap) lbMap.href = btn.dataset.map || '#';
+      if (typeof dlg.showModal === 'function') dlg.showModal();
+      else dlg.setAttribute('open', '');
+    });
+
+    if (lbClose && dlg) {
+      lbClose.addEventListener('click', () => dlg.close());
+    }
+    if (dlg) {
+      dlg.addEventListener('click', (e) => {
+        if (e.target === dlg) dlg.close();
+      });
+    }
+  }
+
   const boot = () => {
     initTabs();
     initActSectionFilter();
     initDayFilter();
     initChecklist();
     initActivitiesTable();
+    initGtaSection();
   };
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);
   else boot();
