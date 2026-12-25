@@ -1,6 +1,6 @@
 (() => {
-  const CHECK_KEY = 'florida_trip_2026_checklist_v2_saved106';
-  const STAR_KEY = 'florida_trip_2026_saved106_stars_v1';
+  const CHECK_KEY = 'florida_trip_2026_checklist_v1';
+  const STAR_KEY = 'florida_trip_2026_saved_acts_v1';
 
   const loadSet = (key) => {
     try {
@@ -15,6 +15,7 @@
   let checked = loadSet(CHECK_KEY);
   let starred = loadSet(STAR_KEY);
 
+  // 1. Tabs
   function initTabs() {
     const tabs = Array.from(document.querySelectorAll('.report-tab[data-tab]'));
     const panels = Array.from(document.querySelectorAll('.tab-panel[data-tab]'));
@@ -67,12 +68,11 @@
     });
 
     const rawHash = location.hash.replace('#', '');
-    const clusterHashes = ['clusters', 'beach', 'wynwood', 'downtown', 'gables_ocho', 'palm_beach', 'central_fl', 'orlando', 'keys', 'directory'];
-    if (clusterHashes.includes(rawHash)) {
+    if (rawHash === 'movies') {
       activate('activities', false);
       setTimeout(() => {
-        const sb = document.querySelector(`.act-sec-pill[data-act-sec="${rawHash}"]`);
-        if (sb) sb.click();
+        const mb = document.querySelector('.act-sec-pill[data-act-sec="movies"]');
+        if (mb) mb.click();
       }, 0);
     } else if (rawHash === 'shopping') {
       activate('weather', false);
@@ -87,11 +87,12 @@
         if (anc) anc.scrollIntoView({ behavior: 'smooth', block: 'start' });
       }, 40);
     } else {
-      const hash = rawHash === 'saved' ? 'activities' : rawHash;
+      const hash = rawHash === 'spirit' ? 'activities' : rawHash;
       if (tabs.some(t => t.dataset.tab === hash)) activate(hash, false);
     }
   }
 
+  // 1b. Things To Do & Weather/Shopping Sub-Section Filter Pills
   function initActSectionFilter() {
     const pills = Array.from(document.querySelectorAll('.act-sec-pill[data-act-sec]'));
     const secs = Array.from(document.querySelectorAll('[data-act-sec-card]'));
@@ -127,6 +128,7 @@
     }
   }
 
+  // 2. Day-by-Day Filter Pills
   function initDayFilter() {
     const pills = Array.from(document.querySelectorAll('.day-pill[data-day]'));
     const cards = Array.from(document.querySelectorAll('.itin-day-card[data-day]'));
@@ -145,6 +147,7 @@
     });
   }
 
+  // 3. Interactive Booking Checklist
   function initChecklist() {
     const boxes = Array.from(document.querySelectorAll('.js-check-item[data-check-id]'));
     const fill = document.getElementById('checkProgressFill');
@@ -188,6 +191,7 @@
     sync();
   }
 
+  // 4. Master Things To Do Table (City + Category + OPEN + Saved + Search + Star buttons)
   function initActivitiesTable() {
     const tbody = document.getElementById('masterActBody');
     if (!tbody) return;
@@ -200,6 +204,7 @@
     const countEl = document.getElementById('actMatchCount');
     const savedCountEls = document.querySelectorAll('.js-saved-act-count');
 
+    // Populate unique categories
     const cats = new Set();
     rows.forEach(r => {
       const catCell = r.cells[3];
@@ -237,7 +242,7 @@
       rows.forEach(r => {
         const txt = r.textContent.toLowerCase();
         const rCity = r.dataset.city || '';
-        const rCat = r.cells[3] ? r.cells[3] ? r.cells[3].textContent.trim().toLowerCase() : '' : '';
+        const rCat = r.cells[3] ? r.cells[3].textContent.trim().toLowerCase() : '';
         const hasOpen = !!r.querySelector('.st-open, .st-likely');
         const isStar = starred.has(r.dataset.actId);
 
@@ -251,7 +256,7 @@
         r.hidden = !ok;
         if (ok) shown++;
       });
-      if (countEl) countEl.textContent = `Showing ${shown} of ${rows.length}`;
+      countEl.textContent = `Showing ${shown} of ${rows.length}`;
     }
 
     tbody.addEventListener('click', (e) => {
@@ -266,11 +271,11 @@
     });
 
     [searchInput, citySelect, catSelect, chkOpen, chkSaved].forEach(el => {
-      if (!el) return;
       el.addEventListener('input', apply);
       el.addEventListener('change', apply);
     });
 
+    // URL hash/query sharing for saved activities (?saved=id1,id2)
     const shareBtn = document.getElementById('btnShareSavedActs');
     if (shareBtn) {
       shareBtn.addEventListener('click', async () => {
@@ -289,6 +294,7 @@
       });
     }
 
+    // Merge ?saved=... on load if present
     try {
       const sp = new URLSearchParams(location.search).get('saved');
       if (sp) {
