@@ -1,6 +1,6 @@
 (() => {
-  const CHECK_KEY = 'florida_trip_2026_checklist_v2_saved106';
-  const STAR_KEY = 'florida_trip_2026_saved106_stars_v1';
+  const CHECK_KEY = 'florida_trip_2026_checklist_v1';
+  const STAR_KEY = 'florida_trip_2026_saved_acts_v1';
 
   const loadSet = (key) => {
     try {
@@ -15,6 +15,7 @@
   let checked = loadSet(CHECK_KEY);
   let starred = loadSet(STAR_KEY);
 
+  // 1. Tabs
   function initTabs() {
     const tabs = Array.from(document.querySelectorAll('.report-tab[data-tab]'));
     const panels = Array.from(document.querySelectorAll('.tab-panel[data-tab]'));
@@ -52,6 +53,14 @@
             const wBtn = document.querySelector(`.wx-sec-pill[data-wx-sec="${btn.dataset.jumpWsec}"]`);
             if (wBtn) wBtn.click();
           }
+          if (btn.dataset.jumpAnchor) {
+            const anc = document.getElementById(btn.dataset.jumpAnchor);
+            if (anc) {
+              history.replaceState(null, '', '#' + btn.dataset.jumpAnchor);
+              setTimeout(() => anc.scrollIntoView({ behavior: 'smooth', block: 'start' }), 40);
+              return;
+            }
+          }
           const bar = document.querySelector('.report-tabs-bar');
           if (bar) window.scrollTo({ top: bar.offsetTop - 58, behavior: 'smooth' });
         }
@@ -59,12 +68,11 @@
     });
 
     const rawHash = location.hash.replace('#', '');
-    const clusterHashes = ['clusters', 'beach', 'wynwood', 'downtown', 'gables_ocho', 'palm_beach', 'central_fl', 'orlando', 'keys', 'directory'];
-    if (clusterHashes.includes(rawHash)) {
+    if (rawHash === 'movies') {
       activate('activities', false);
       setTimeout(() => {
-        const sb = document.querySelector(`.act-sec-pill[data-act-sec="${rawHash}"]`);
-        if (sb) sb.click();
+        const mb = document.querySelector('.act-sec-pill[data-act-sec="movies"]');
+        if (mb) mb.click();
       }, 0);
     } else if (rawHash === 'shopping') {
       activate('weather', false);
@@ -72,12 +80,19 @@
         const sb = document.querySelector('.wx-sec-pill[data-wx-sec="shopping"]');
         if (sb) sb.click();
       }, 0);
+    } else if (rawHash === 'dec25-route-bites') {
+      activate('holidays', false);
+      setTimeout(() => {
+        const anc = document.getElementById('dec25-route-bites');
+        if (anc) anc.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }, 40);
     } else {
-      const hash = rawHash === 'saved' ? 'activities' : rawHash;
+      const hash = rawHash === 'spirit' ? 'activities' : rawHash;
       if (tabs.some(t => t.dataset.tab === hash)) activate(hash, false);
     }
   }
 
+  // 1b. Things To Do & Weather/Shopping Sub-Section Filter Pills
   function initActSectionFilter() {
     const pills = Array.from(document.querySelectorAll('.act-sec-pill[data-act-sec]'));
     const secs = Array.from(document.querySelectorAll('[data-act-sec-card]'));
@@ -113,6 +128,7 @@
     }
   }
 
+  // 2. Day-by-Day Filter Pills
   function initDayFilter() {
     const pills = Array.from(document.querySelectorAll('.day-pill[data-day]'));
     const cards = Array.from(document.querySelectorAll('.itin-day-card[data-day]'));
@@ -131,6 +147,7 @@
     });
   }
 
+  // 3. Interactive Booking Checklist
   function initChecklist() {
     const boxes = Array.from(document.querySelectorAll('.js-check-item[data-check-id]'));
     const fill = document.getElementById('checkProgressFill');
@@ -174,6 +191,7 @@
     sync();
   }
 
+  // 4. Master Things To Do Table (City + Category + OPEN + Saved + Search + Star buttons)
   function initActivitiesTable() {
     const tbody = document.getElementById('masterActBody');
     if (!tbody) return;
@@ -186,6 +204,7 @@
     const countEl = document.getElementById('actMatchCount');
     const savedCountEls = document.querySelectorAll('.js-saved-act-count');
 
+    // Populate unique categories
     const cats = new Set();
     rows.forEach(r => {
       const catCell = r.cells[3];
@@ -223,7 +242,7 @@
       rows.forEach(r => {
         const txt = r.textContent.toLowerCase();
         const rCity = r.dataset.city || '';
-        const rCat = r.cells[3] ? r.cells[3] ? r.cells[3].textContent.trim().toLowerCase() : '' : '';
+        const rCat = r.cells[3] ? r.cells[3].textContent.trim().toLowerCase() : '';
         const hasOpen = !!r.querySelector('.st-open, .st-likely');
         const isStar = starred.has(r.dataset.actId);
 
@@ -237,7 +256,7 @@
         r.hidden = !ok;
         if (ok) shown++;
       });
-      if (countEl) countEl.textContent = `Showing ${shown} of ${rows.length}`;
+      countEl.textContent = `Showing ${shown} of ${rows.length}`;
     }
 
     tbody.addEventListener('click', (e) => {
@@ -252,11 +271,11 @@
     });
 
     [searchInput, citySelect, catSelect, chkOpen, chkSaved].forEach(el => {
-      if (!el) return;
       el.addEventListener('input', apply);
       el.addEventListener('change', apply);
     });
 
+    // URL hash/query sharing for saved activities (?saved=id1,id2)
     const shareBtn = document.getElementById('btnShareSavedActs');
     if (shareBtn) {
       shareBtn.addEventListener('click', async () => {
@@ -275,6 +294,7 @@
       });
     }
 
+    // Merge ?saved=... on load if present
     try {
       const sp = new URLSearchParams(location.search).get('saved');
       if (sp) {
@@ -287,12 +307,88 @@
     apply();
   }
 
+  // 5. GTA 6 Real-Life Florida Mapping Filter, Search & Gameplay Lightbox
+  function initGtaSection() {
+    const regPills = Array.from(document.querySelectorAll('.gta-reg-pill[data-gta-reg]'));
+    const secs = Array.from(document.querySelectorAll('.gta-region-sec[data-gta-sec]'));
+    const cards = Array.from(document.querySelectorAll('.gta-card[data-gta-card-reg]'));
+    const searchInput = document.getElementById('gtaSearchInput');
+    const countEl = document.getElementById('gtaMatchCount');
+    let activeReg = 'all';
+
+    function applyGtaFilter() {
+      if (!cards.length) return;
+      const q = ((searchInput && searchInput.value) || '').trim().toLowerCase();
+      let shown = 0;
+      cards.forEach(c => {
+        const regOk = activeReg === 'all' || c.dataset.gtaCardReg === activeReg;
+        const txtOk = !q || c.textContent.toLowerCase().includes(q);
+        const ok = regOk && txtOk;
+        c.classList.toggle('hidden', !ok);
+        c.hidden = !ok;
+        if (ok) shown++;
+      });
+      secs.forEach(s => {
+        const anyVis = Array.from(s.querySelectorAll('.gta-card')).some(c => !c.hidden);
+        s.classList.toggle('hidden', !anyVis);
+        s.hidden = !anyVis;
+      });
+      if (countEl) countEl.textContent = `Showing ${shown} of ${cards.length} locations`;
+    }
+
+    regPills.forEach(p => {
+      p.addEventListener('click', () => {
+        regPills.forEach(x => x.classList.remove('active'));
+        p.classList.add('active');
+        activeReg = p.dataset.gtaReg;
+        applyGtaFilter();
+      });
+    });
+    if (searchInput) {
+      searchInput.addEventListener('input', applyGtaFilter);
+      searchInput.addEventListener('change', applyGtaFilter);
+    }
+
+    const dlg = document.getElementById('gtaLightbox');
+    const lbImg = document.getElementById('gtaLbImg');
+    const lbTitle = document.getElementById('gtaLbTitle');
+    const lbBadge = document.getElementById('gtaLbGtaBadge');
+    const lbDesc = document.getElementById('gtaLbDesc');
+    const lbMap = document.getElementById('gtaLbMapLink');
+    const lbClose = document.getElementById('gtaLbClose');
+
+    document.addEventListener('click', (e) => {
+      const btn = e.target.closest('.js-gta-zoom[data-img]');
+      if (!btn || !dlg) return;
+      if (lbImg) {
+        lbImg.src = btn.dataset.img || '';
+        lbImg.alt = btn.dataset.title || 'GTA 6 gameplay screenshot';
+      }
+      if (lbTitle) lbTitle.textContent = btn.dataset.title || '';
+      if (lbBadge) lbBadge.textContent = btn.dataset.gta || '';
+      if (lbDesc) lbDesc.textContent = btn.dataset.desc || '';
+      if (lbMap) lbMap.href = btn.dataset.map || '#';
+      if (typeof dlg.showModal === 'function') dlg.showModal();
+      else dlg.setAttribute('open', '');
+    });
+
+    if (lbClose && dlg) {
+      lbClose.addEventListener('click', () => dlg.close());
+    }
+    if (dlg) {
+      dlg.addEventListener('click', (e) => {
+        if (e.target === dlg) dlg.close();
+      });
+    }
+  }
+
   const boot = () => {
     initTabs();
     initActSectionFilter();
     initDayFilter();
     initChecklist();
     initActivitiesTable();
+    initGtaSection();
   };
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);
   else boot();
