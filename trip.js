@@ -1,6 +1,6 @@
 (() => {
-  const CHECK_KEY = 'florida_trip_2026_checklist_v2_saved106';
-  const STAR_KEY = 'florida_trip_2026_saved106_stars_v1';
+  const CHECK_KEY = 'florida_trip_2026_checklist_v3_nonjp';
+  const STAR_KEY = 'florida_trip_2026_saved100_stars_v1';
 
   const loadSet = (key) => {
     try {
@@ -55,8 +55,7 @@
           if (btn.dataset.jumpAnchor) {
             const anc = document.getElementById(btn.dataset.jumpAnchor);
             if (anc) {
-              history.replaceState(null, '', '#' + btn.dataset.jumpAnchor);
-              setTimeout(() => anc.scrollIntoView({ behavior: 'smooth', block: 'start' }), 40);
+              setTimeout(() => anc.scrollIntoView({ behavior: 'smooth', block: 'start' }), 30);
               return;
             }
           }
@@ -80,12 +79,6 @@
         const sb = document.querySelector('.wx-sec-pill[data-wx-sec="shopping"]');
         if (sb) sb.click();
       }, 0);
-    } else if (rawHash === 'dec25-route-bites') {
-      activate('holidays', false);
-      setTimeout(() => {
-        const anc = document.getElementById('dec25-route-bites');
-        if (anc) anc.scrollIntoView({ behavior: 'smooth', block: 'start' });
-      }, 40);
     } else {
       const hash = rawHash === 'saved' ? 'activities' : rawHash;
       if (tabs.some(t => t.dataset.tab === hash)) activate(hash, false);
@@ -237,7 +230,7 @@
       rows.forEach(r => {
         const txt = r.textContent.toLowerCase();
         const rCity = r.dataset.city || '';
-        const rCat = r.cells[3] ? r.cells[3] ? r.cells[3].textContent.trim().toLowerCase() : '' : '';
+        const rCat = r.cells[3] ? r.cells[3].textContent.trim().toLowerCase() : '';
         const hasOpen = !!r.querySelector('.st-open, .st-likely');
         const isStar = starred.has(r.dataset.actId);
 
@@ -301,7 +294,6 @@
     apply();
   }
 
-  // 5. GTA 6 Real-Life Florida Mapping Filter, Search & Gameplay Lightbox
   function initGtaSection() {
     const regPills = Array.from(document.querySelectorAll('.gta-reg-pill[data-gta-reg]'));
     const secs = Array.from(document.querySelectorAll('.gta-region-sec[data-gta-sec]'));
